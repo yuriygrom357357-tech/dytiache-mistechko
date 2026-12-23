@@ -38,6 +38,12 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 #cinema.big #cvid{left:82px;top:48px;width:1180px;height:664px;background:#000;object-fit:cover;z-index:25;border-radius:14px;box-shadow:0 0 0 8px #e9b949,0 0 0 20px #7a231d,0 0 0 26px #4a120f,0 24px 60px rgba(0,0,0,.6)}
 #cdim{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(60,12,10,.55),rgba(25,5,5,.9));opacity:0;transition:opacity .35s;pointer-events:none;z-index:24}
 #cinema.big #cdim{opacity:1}
+#cshelf{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:18px;z-index:24}
+#cinema.big #cshelf{display:none}
+#cshelf button{width:176px;height:104px;border-radius:16px;border:6px solid #fff;background:#3a2a55 center/cover;cursor:pointer;position:relative;padding:0;font-size:44px;box-shadow:0 8px 16px rgba(0,0,0,.5)}
+#cshelf button.sel{border-color:#FFD23F;transform:translateY(-8px)}
+#cshelf button.lock{filter:grayscale(.3);opacity:.85}
+#cshelf button b{position:absolute;left:6px;top:4px;background:#FFD23F;color:#2B2D42;border-radius:50%;width:38px;height:38px;line-height:38px;font-size:24px;font-family:inherit}
 #clogo{position:absolute;right:104px;bottom:66px;z-index:26;background:rgba(255,255,255,.82);color:#6C4BD8;font-weight:900;font-size:22px;padding:5px 16px;border-radius:22px;opacity:0;transition:opacity .35s;pointer-events:none}
 #cinema.big #clogo{opacity:1}
 #cinema.big #petC,#cinema.big #meC{display:none}
@@ -153,6 +159,7 @@ img.pl.tbl{height:74px}img.ti.tbl{height:62px}img.ti.baby{height:70px}img.ti.pet
     <video id="cvid" src="a/cinema.mp4" playsinline preload="metadata"></video>
     <div id="clogo">🏡 Дитяче містечко</div>
     <button class="btn" id="cplay" aria-label="Дивитися">▶️</button>
+    <div id="cshelf"><button data-v="1" class="sel" style="background-image:url(a/p1.jpg)" aria-label="Серія 1"><b>1</b></button><button data-v="2" style="background-image:url(a/p2.jpg)" aria-label="Серія 2"><b>2</b></button><button class="lock" aria-label="Скоро">🎬🔒</button><button class="lock" aria-label="Скоро">🎵🔒</button></div>
     <img class="pet" id="meC" src="a/kid1.png" alt="" style="height:250px;left:40px;top:480px">
     <img class="pet" id="petC" src="a/dog.png" alt="" style="height:110px;left:170px;top:622px">
     <button class="btn back" style="left:18px;top:18px" aria-label="Вийти в містечко">🏠</button>
@@ -244,7 +251,7 @@ img.pl.tbl{height:74px}img.ti.tbl{height:62px}img.ti.baby{height:70px}img.ti.pet
         <li><b>Герой і звірятко.</b> На початку дитина обирає себе — дівчинку чи хлопчика з різною зовнішністю, а потім песика, котика або зайчика. Звірятко менше за героя і ходить за ним слідом. Змінити вибір можна кнопкою 🧒 у правому верхньому куті містечка.</li>
         <li><b>Прогулянка.</b> Торкніться будь-якого місця на карті або ведіть пальцем (мишкою) — герой піде туди, а звірятко побіжить за ним.</li>
         <li><b>Вхід у будиночок.</b> Торкніться будиночка — герой дійде до дверей і зайде. Кнопка 🏠 у лівому верхньому куті завжди повертає в містечко.</li>
-        <li><b>Кінотеатр.</b> Торкніться екрана — відео збільшиться майже на весь екран у кінотеатральній рамці й почне грати. Ще один дотик — пауза, ▶️ — продовжити. 🔍 — згорнути назад до зали.</li>
+        <li><b>Кінотеатр.</b> Торкніться екрана — відео збільшиться майже на весь екран у кінотеатральній рамці й почне грати. Ще один дотик — пауза, ▶️ — продовжити. 🔍 — згорнути назад до зали. Унизу — полиця: картинки з цифрами 1 і 2 — це серії, торкніться потрібної, і вона одразу піде на великому екрані. Картинки із замочком — інші мультики й пісні, які з'являться пізніше.</li>
         <li><b>Ігрова.</b> Біжить табун. Коли з'являється зебра, що посміхається, — торкніться її: угорі розквітає квіточка, а лев перечіплюється. П'ять квіточок — рівень пройдено. Кружечок із зеброю невеликий і зникає через 2 секунди — треба встигнути. Програти не можна: якщо дитина не встигає, лев просто втомлюється. 🔄 — зіграти ще раз.</li>
         <li><b>Художник.</b> Унизу кольори, гумка 🧽 і товщина пензля ⚫. 💾 — зберегти малюнок (мініатюри праворуч), 🗑️ — чистий аркуш.</li>
         <li><b>Крамничка.</b> Усе безкоштовно. Торкніться наліпки — вона ваша (з'являється позначка ✓, унизу в кошику і в лівому нижньому куті містечка). Ще один дотик — покласти назад. Кнопка ☂️ — узяти парасольку: тоді в дощ вона з'явиться над героєм.</li>
@@ -389,6 +396,7 @@ requestAnimationFrame(loop);
 const cv=$('#cvid'),cp=$('#cplay');
 function ctoggle(){S.tap();if(cv.paused){cv.play().catch(()=>{});}else cv.pause();}
 function ctap(){const c=$('#cinema');if(!c.classList.contains('big')){S.tap();c.classList.add('big');if(cv.paused)cv.play().catch(()=>{});}else ctoggle();}
+$('#cshelf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!b.dataset.v){S.no();return;}S.tap();$$('#cshelf button').forEach(x=>x.classList.toggle('sel',x===b));const src='a/cinema'+(b.dataset.v==='1'?'':b.dataset.v)+'.mp4';if(!cv.src.endsWith(src)){cv.src=src;cv.load();}$('#cinema').classList.add('big');cv.play().catch(()=>{});});
 cp.addEventListener('click',ctap);cv.addEventListener('click',ctap);
 cv.addEventListener('play',()=>cp.style.display='none');cv.addEventListener('pause',()=>cp.style.display='flex');
 cv.addEventListener('ended',()=>{cv.currentTime=0;$('#cinema').classList.remove('big');});
