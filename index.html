@@ -12,7 +12,7 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 .screen{position:absolute;inset:0;display:none;isolation:isolate;z-index:0}
 .screen.on{display:block}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.pet{position:absolute;left:0;top:0;height:92px;pointer-events:none;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.pet{position:absolute;left:0;top:0;height:60px;pointer-events:none;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
 .label{position:absolute;transform:translate(-50%,0);background:#fff;border:3px solid #6C4BD8;color:#2B2D42;font-weight:900;font-size:19px;padding:3px 13px;border-radius:20px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 8px rgba(0,0,0,.2)}
 .label.soon{border-color:#b9b9c6;color:#777;font-size:16px;opacity:.92}
 .btn{position:absolute;width:92px;height:92px;border-radius:50%;border:6px solid #6C4BD8;background:#fff;font-size:44px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 12px rgba(0,0,0,.3);z-index:1500;padding:0}
@@ -28,6 +28,11 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 .pick button:active{transform:scale(.93)}
 .spark{position:absolute;font-size:46px;pointer-events:none;animation:fly 1s ease-out forwards;z-index:15}
 @keyframes fly{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-190%) scale(1.3);opacity:0}}
+#me{height:124px}
+.pick.kids{display:grid;grid-template-columns:repeat(6,170px);gap:22px}
+.pick.kids button{width:170px;height:270px;border-radius:34px;padding:10px}
+#pick .step{display:none;flex-direction:column;align-items:center}
+#pick .step.on{display:flex}
 /* cinema */
 #cvid{position:absolute;left:483px;top:180px;width:383px;height:207px;object-fit:cover;background:#fdf6e3;transition:all .35s}
 #cinema.big #cvid{left:82px;top:48px;width:1180px;height:664px;background:#000;object-fit:cover;z-index:25;border-radius:14px;box-shadow:0 0 0 8px #e9b949,0 0 0 20px #7a231d,0 0 0 26px #4a120f,0 24px 60px rgba(0,0,0,.6)}
@@ -35,7 +40,7 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 #cinema.big #cdim{opacity:1}
 #clogo{position:absolute;right:104px;bottom:66px;z-index:26;background:rgba(255,255,255,.82);color:#6C4BD8;font-weight:900;font-size:22px;padding:5px 16px;border-radius:22px;opacity:0;transition:opacity .35s;pointer-events:none}
 #cinema.big #clogo{opacity:1}
-#cinema.big #petC{display:none}
+#cinema.big #petC,#cinema.big #meC{display:none}
 #cinema.big #cplay{left:622px;top:330px}
 #cplay{position:absolute;left:624px;top:233px;width:100px;height:100px;font-size:50px;z-index:26}
 /* game */
@@ -72,6 +77,18 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 .close{position:absolute;right:30px;top:24px}
 #rot{position:fixed;inset:0;background:#6C4BD8;color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;font-size:28px;font-weight:900;text-align:center;z-index:99;padding:30px}
 @media (orientation:portrait) and (max-width:700px){#rot{display:flex}}
+.npc{transition:opacity .4s}
+#langs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+#langs button{font:inherit;font-weight:900;font-size:22px;padding:8px 18px;border-radius:24px;border:3px solid #6C4BD8;background:#fff;color:#6C4BD8;cursor:pointer}
+#langs button.sel{background:#6C4BD8;color:#fff}
+#wx{position:absolute;inset:0;pointer-events:none;z-index:900;opacity:0;transition:opacity 2.5s}
+#wx.rain{opacity:1;background:linear-gradient(rgba(40,60,110,.3),rgba(40,60,110,.3)),repeating-linear-gradient(105deg,transparent 0 26px,rgba(255,255,255,.55) 26px 28px,transparent 28px 60px);background-size:auto,232px 232px;animation:rain .55s linear infinite}
+@keyframes rain{to{background-position:0 0,-62px 232px}}
+#wx.snow{opacity:1;background-image:radial-gradient(circle,#fff 4px,transparent 5px),radial-gradient(circle,#fff 2.5px,transparent 3.5px),linear-gradient(rgba(210,228,255,.22),rgba(210,228,255,.22));background-size:130px 130px,74px 74px,auto;animation:snow 5s linear infinite}
+@keyframes snow{to{background-position:0 130px,0 148px,0 0}}
+#wx.eve{opacity:1;background:linear-gradient(rgba(255,150,70,.25),rgba(70,45,130,.4))}
+#bow{position:absolute;left:480px;top:-40px;font-size:330px;line-height:1;opacity:0;transition:opacity 2.5s;pointer-events:none;z-index:899}
+#umb{position:absolute;left:0;top:0;font-size:60px;line-height:1;pointer-events:none;display:none}
 .tag{position:absolute;right:14px;bottom:10px;background:#2B2D42;color:#fff;font-size:15px;font-weight:900;padding:4px 12px;border-radius:14px;opacity:.85;pointer-events:none;z-index:5}
 </style>
 </head>
@@ -83,7 +100,11 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
     <img class="bg" src="a/map.jpg" alt="">
     <div id="labels"></div>
     <img class="pet" id="pet" src="a/dog.png" alt="">
-    <button class="btn" id="bPet" style="right:18px;top:18px" aria-label="Змінити звірятко">🐾</button>
+    <img class="pet" id="me" src="a/kid1.png" alt="">
+    <button class="btn" id="bPet" style="right:18px;top:18px" aria-label="Змінити героя і звірятко">🧒</button>
+    <div id="umb">☂️</div>
+    <div id="bow">🌈</div>
+    <div id="wx"></div>
     <div class="tag">ДЕМО · концепт</div>
   </div>
 
@@ -94,7 +115,8 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
     <video id="cvid" src="a/cinema.mp4" playsinline preload="metadata"></video>
     <div id="clogo">🏡 Дитяче містечко</div>
     <button class="btn" id="cplay" aria-label="Дивитися">▶️</button>
-    <img class="pet" id="petC" src="a/dog.png" alt="" style="height:170px;left:250px;top:560px">
+    <img class="pet" id="meC" src="a/kid1.png" alt="" style="height:250px;left:150px;top:490px">
+    <img class="pet" id="petC" src="a/dog.png" alt="" style="height:110px;left:290px;top:630px">
     <button class="btn back" style="left:18px;top:18px" aria-label="Вийти в містечко">🏠</button>
     <button class="btn" id="cbig" style="right:18px;top:18px" aria-label="На весь екран">🔍</button>
   </div>
@@ -123,11 +145,24 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 
   <!-- ВИБІР ЗВІРЯТКА -->
   <div class="overlay" id="pick">
-    <h1>Хто піде з тобою?</h1>
-    <div class="pick">
-      <button data-pet="dog" aria-label="Песик"><img src="a/dog.png" alt=""></button>
-      <button data-pet="cat" aria-label="Котик"><img src="a/cat.png" alt=""></button>
-      <button data-pet="bunny" aria-label="Зайчик"><img src="a/bunny.png" alt=""></button>
+    <div class="step on" id="st1">
+      <h1>Хто ти?</h1>
+      <div class="pick kids">
+        <button data-me="kid1" aria-label="Дівчинка 1"><img src="a/kid1.png" alt=""></button>
+        <button data-me="kid2" aria-label="Хлопчик 1"><img src="a/kid2.png" alt=""></button>
+        <button data-me="kid3" aria-label="Дівчинка 2"><img src="a/kid3.png" alt=""></button>
+        <button data-me="kid4" aria-label="Хлопчик 2"><img src="a/kid4.png" alt=""></button>
+        <button data-me="kid5" aria-label="Дівчинка 3"><img src="a/kid5.png" alt=""></button>
+        <button data-me="kid6" aria-label="Хлопчик 3"><img src="a/kid6.png" alt=""></button>
+      </div>
+    </div>
+    <div class="step" id="st2">
+      <h1>Хто піде з тобою?</h1>
+      <div class="pick">
+        <button data-pet="dog" aria-label="Песик"><img src="a/dog.png" alt=""></button>
+        <button data-pet="cat" aria-label="Котик"><img src="a/cat.png" alt=""></button>
+        <button data-pet="bunny" aria-label="Зайчик"><img src="a/bunny.png" alt=""></button>
+      </div>
     </div>
   </div>
 
@@ -141,19 +176,24 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
     <div class="box">
       <h2>Будиночок для батьків · демо-версія</h2>
       <p>Це показовий макет дитячого розвивального порталу. Реєстрації, оплати й збору даних тут немає.</p>
+      <h3>Мова</h3>
+      <div id="langs"><button data-lang="uk">Українська</button><button data-lang="en">English</button><button data-lang="ja">日本語</button><button data-lang="de">Deutsch</button><button data-lang="es">Español</button><button data-lang="fr">Français</button></div>
+      <p style="font-size:19px;color:#666;margin:2px 0">Змінює назви будиночків, написи для дитини і вітання інших дітей. Ця інструкція поки лише українською.</p>
       <h3>Як користуватися — покроково</h3>
       <ol>
-        <li><b>Звірятко.</b> На початку дитина обирає песика, котика або зайчика. Змінити можна кнопкою 🐾 у правому верхньому куті містечка.</li>
-        <li><b>Прогулянка.</b> Торкніться будь-якого місця на карті або ведіть пальцем (мишкою) — звірятко побіжить туди.</li>
-        <li><b>Вхід у будиночок.</b> Торкніться будиночка — звірятко добіжить до дверей і зайде. Кнопка 🏠 у лівому верхньому куті завжди повертає в містечко.</li>
+        <li><b>Герой і звірятко.</b> На початку дитина обирає себе — дівчинку чи хлопчика з різною зовнішністю, а потім песика, котика або зайчика. Звірятко менше за героя і ходить за ним слідом. Змінити вибір можна кнопкою 🧒 у правому верхньому куті містечка.</li>
+        <li><b>Прогулянка.</b> Торкніться будь-якого місця на карті або ведіть пальцем (мишкою) — герой піде туди, а звірятко побіжить за ним.</li>
+        <li><b>Вхід у будиночок.</b> Торкніться будиночка — герой дійде до дверей і зайде. Кнопка 🏠 у лівому верхньому куті завжди повертає в містечко.</li>
         <li><b>Кінотеатр.</b> Торкніться екрана — відео збільшиться майже на весь екран у кінотеатральній рамці й почне грати. Ще один дотик — пауза, ▶️ — продовжити. 🔍 — згорнути назад до зали.</li>
         <li><b>Ігрова.</b> Біжить табун. Коли з'являється зебра, що посміхається, — торкніться її: угорі розквітає квіточка, а лев перечіплюється. П'ять квіточок — рівень пройдено. Програти не можна: якщо дитина не встигає, лев просто втомлюється. 🔄 — зіграти ще раз.</li>
         <li><b>Художник.</b> Унизу кольори, гумка 🧽 і товщина пензля ⚫. 💾 — зберегти малюнок (мініатюри праворуч), 🗑️ — чистий аркуш.</li>
+        <li><b>Живе містечко.</b> Вулицями ходять інші діти зі звірятками й заходять у будиночки. Коли герой проходить поруч, вони підстрибують, махають 👋 і вітаються голосом (голос залежить від пристрою: якщо потрібної мови в телефоні немає, вітання буде лише написом).</li>
+        <li><b>Погода.</b> Сама змінюється по колу: сонце → дощик (над героєм з'являється парасолька) → веселка → сонце → сніг → вечір.</li>
         <li><b>Сюрпризи.</b> Дерева, ставок і клумби на карті відгукуються на дотик.</li>
       </ol>
       <h3>Що буде в повній версії</h3>
       <ul>
-        <li>Будиночки з табличкою «скоро»: казкова, музична, навчальна, виховання, конструктор, зоопарк, прогулянки, крамничка, а також лялькова, машинки й космос.</li>
+        <li>Будиночки з табличкою «скоро»: казкова, музична, навчальна, виховання, конструктор, зоопарк, прогулянки, крамничка, лялькова, машинки й космос.</li>
         <li>Вхід для батьків, підписка, ліміт часу на день і шість мов.</li>
         <li>Без реєстрації — прогулянка й по одній серії та грі; усе інше — за підпискою.</li>
       </ul>
@@ -184,25 +224,44 @@ $$('.back').forEach(b=>b.addEventListener('click',()=>{S.tap();show('town');}));
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.close).classList.remove('on')));
 /* ---------- містечко ---------- */
 const HOUSES=[
- {id:'cinema',name:'Кінотеатр',r:[90,60,300,240],door:[232,228],lab:[190,34],open:1},
- {id:'game',name:'Ігрова',r:[410,50,620,215],door:[552,214],lab:[510,30],open:1},
- {id:'tales',name:'Казкова',r:[730,50,960,220],door:[818,226],lab:[845,34]},
- {id:'music',name:'Музична',r:[1060,70,1270,240],door:[1128,244],lab:[1165,52]},
- {id:'learn',name:'Навчальна',r:[80,270,300,460],door:[222,466],lab:[180,262]},
- {id:'art',name:'Художник',r:[400,270,630,440],door:[545,434],lab:[510,250],open:1},
- {id:'build',name:'Конструктор',r:[720,270,950,430],door:[815,434],lab:[835,256]},
- {id:'kind',name:'Виховання',r:[1040,290,1260,450],door:[1125,458],lab:[1150,284]},
- {id:'zoo',name:'Зоопарк',r:[60,500,330,700],door:[262,672],lab:[170,504]},
- {id:'shop',name:'Крамничка',r:[410,500,650,690],door:[578,672],lab:[520,494]},
- {id:'park',name:'Прогулянки',r:[700,500,980,700],door:[840,694],lab:[840,492]},
- {id:'par',name:'Для батьків',r:[1090,500,1310,690],door:[1168,676],lab:[1200,504],open:1}];
-const SURPRISE=[[660,440,'🌼'],[840,640,'🐸'],[350,285,'🥕'],[60,180,'🍎'],[1300,300,'🐦'],[975,265,'🦋'],[1010,560,'🍎'],[640,250,'🌷'],[310,120,'🍎']];
-HOUSES.forEach(h=>{const d=document.createElement('div');d.className='label'+(h.open?'':' soon');d.textContent=h.open?h.name:h.name+' · скоро';d.style.left=h.lab[0]+'px';d.style.top=h.lab[1]+'px';$('#labels').appendChild(d);});
-const pet=$('#pet');let P={x:660,y:470,tx:660,ty:470,face:1,goal:null},petName=store('pet')||'';
+ {id:'cinema',r:[50,40,290,270],door:[195,268],lab:[170,16],open:1},
+ {id:'game',r:[330,60,530,245],door:[452,246],lab:[430,34],open:1},
+ {id:'tales',r:[570,50,770,235],door:[672,242],lab:[672,24]},
+ {id:'music',r:[810,70,1030,245],door:[910,252],lab:[920,44]},
+ {id:'learn',r:[1070,30,1300,280],door:[1158,288],lab:[1118,12]},
+ {id:'art',r:[55,280,285,480],door:[188,484],lab:[160,270],open:1},
+ {id:'build',r:[315,275,535,475],door:[438,476],lab:[425,254]},
+ {id:'kind',r:[575,265,770,445],door:[672,454],lab:[672,246]},
+ {id:'zoo',r:[810,275,1060,470],door:[925,462],lab:[935,256]},
+ {id:'shop',r:[1080,305,1300,490],door:[1170,486],lab:[1190,288]},
+ {id:'park',r:[55,505,300,720],door:[178,700],lab:[130,492]},
+ {id:'par',r:[340,505,535,690],door:[458,684],lab:[440,490],open:1},
+ {id:'dolls',r:[580,480,765,695],door:[672,704],lab:[672,466]},
+ {id:'cars',r:[850,505,1040,705],door:[905,712],lab:[945,490]},
+ {id:'space',r:[1070,500,1300,705],door:[1128,710],lab:[1185,484]}];
+const SURPRISE=[[255,45,'🍎'],[560,320,'🐦'],[850,310,'🍎'],[320,560,'🦋'],[540,560,'🍎'],[830,545,'🐦'],[1045,45,'🍎'],[150,655,'🐸'],[230,640,'🌼'],[15,360,'🍎']];
+const I={
+ uk:{cinema:'Кінотеатр',game:'Ігрова',tales:'Казкова',music:'Музична',learn:'Навчальна',art:'Художник',build:'Конструктор',kind:'Виховання',zoo:'Зоопарк',shop:'Крамничка',park:'Прогулянки',par:'Для батьків',dolls:'Лялькова',cars:'Машинки',space:'Космос',soon:'скоро',soonB:'Скоро відчинимо 🔒',who:'Хто ти?',pet:'Хто піде з тобою?',win:'Рівень пройдено!',hi:'Привіт!',sp:'uk-UA'},
+ en:{cinema:'Cinema',game:'Games',tales:'Stories',music:'Music',learn:'Learning',art:'Artist',build:'Builder',kind:'Kindness',zoo:'Zoo',shop:'Shop',park:'Walks',par:'Parents',dolls:'Dolls',cars:'Cars',space:'Space',soon:'soon',soonB:'Opening soon 🔒',who:'Who are you?',pet:'Who is coming with you?',win:'Level complete!',hi:'Hi!',sp:'en-US'},
+ ja:{cinema:'えいがかん',game:'ゲーム',tales:'おはなし',music:'おんがく',learn:'まなび',art:'おえかき',build:'ブロック',kind:'やさしさ',zoo:'どうぶつえん',shop:'おみせ',park:'おさんぽ',par:'保護者',dolls:'おにんぎょう',cars:'くるま',space:'うちゅう',soon:'もうすぐ',soonB:'もうすぐオープン 🔒',who:'きみは だれ？',pet:'だれと いっしょに いく？',win:'クリア！',hi:'こんにちは！',sp:'ja-JP'},
+ de:{cinema:'Kino',game:'Spiele',tales:'Märchen',music:'Musik',learn:'Lernen',art:'Malen',build:'Bausteine',kind:'Herzenshaus',zoo:'Zoo',shop:'Laden',park:'Spaziergang',par:'Eltern',dolls:'Puppen',cars:'Autos',space:'Weltraum',soon:'bald',soonB:'Bald geöffnet 🔒',who:'Wer bist du?',pet:'Wer kommt mit?',win:'Geschafft!',hi:'Hallo!',sp:'de-DE'},
+ es:{cinema:'Cine',game:'Juegos',tales:'Cuentos',music:'Música',learn:'Aprender',art:'Artista',build:'Bloques',kind:'Bondad',zoo:'Zoo',shop:'Tienda',park:'Paseos',par:'Padres',dolls:'Muñecas',cars:'Coches',space:'Espacio',soon:'pronto',soonB:'Abrimos pronto 🔒',who:'¿Quién eres?',pet:'¿Quién va contigo?',win:'¡Nivel superado!',hi:'¡Hola!',sp:'es-ES'},
+ fr:{cinema:'Cinéma',game:'Jeux',tales:'Contes',music:'Musique',learn:'Apprendre',art:'Artiste',build:'Briques',kind:'Gentillesse',zoo:'Zoo',shop:'Boutique',park:'Balades',par:'Parents',dolls:'Poupées',cars:'Voitures',space:'Espace',soon:'bientôt',soonB:'Bientôt ouvert 🔒',who:'Qui es-tu ?',pet:'Qui vient avec toi ?',win:'Niveau réussi !',hi:'Salut !',sp:'fr-FR'}};
+let lang=store('lang')||'uk';if(!I[lang])lang='uk';const T=k=>I[lang][k];
+function applyLang(){$('#labels').innerHTML='';HOUSES.forEach(h=>{const d=document.createElement('div');d.className='label'+(h.open?'':' soon');d.textContent=h.open?T(h.id):T(h.id)+' · '+T('soon');d.style.left=h.lab[0]+'px';d.style.top=h.lab[1]+'px';$('#labels').appendChild(d);});
+ $('#st1 h1').textContent=T('who');$('#st2 h1').textContent=T('pet');$('#win .t').textContent=T('win');$$('#langs button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===lang));document.documentElement.lang=lang;}
+function say(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang=T('sp');u.pitch=1.6;u.rate=1.05;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
+/* погода */
+const WX=[['sun',26],['rain',15],['bow',10],['sun',22],['snow',15],['eve',14]];let wxi=0,wxT=0,wx='sun';
+function setWx(w){wx=w;const el=$('#wx');el.className=(w==='rain'||w==='snow'||w==='eve')?w:'';$('#bow').style.opacity=w==='bow'?1:0;$('#umb').style.display=(w==='rain'||w==='snow')?'block':'none';$('#umb').textContent=w==='snow'?'🧣':'☂️';}
+const pet=$('#pet'),me=$('#me');let P={x:672,y:498,tx:672,ty:498,face:1,goal:null},Q={x:610,y:502,face:1},petName=store('pet')||'',meName=store('me')||'';
+function setMe(n){meName=n;store('me',n);me.src='a/'+n+'.png';$('#meC').src='a/'+n+'.png';}
+function step(n){$('#st1').classList.toggle('on',n===1);$('#st2').classList.toggle('on',n===2);}
+$$('#pick button[data-me]').forEach(b=>b.addEventListener('click',()=>{S.pop();setMe(b.dataset.me);step(2);}));
 function setPet(n){petName=n;store('pet',n);pet.src='a/'+n+'.png';$('#petC').src='a/'+n+'.png';}
-$$('#pick button').forEach(b=>b.addEventListener('click',()=>{S.pop();setPet(b.dataset.pet);$('#pick').classList.remove('on');}));
-$('#bPet').addEventListener('click',e=>{e.stopPropagation();S.tap();$('#pick').classList.add('on');});
-if(petName)setPet(petName);else $('#pick').classList.add('on');
+$$('#pick button[data-pet]').forEach(b=>b.addEventListener('click',()=>{S.pop();setPet(b.dataset.pet);$('#pick').classList.remove('on');npcs();}));
+$('#bPet').addEventListener('click',e=>{e.stopPropagation();S.tap();step(1);$('#pick').classList.add('on');});
+if(meName)setMe(meName);if(petName)setPet(petName);if(!meName||!petName){step(meName?2:1);$('#pick').classList.add('on');}
 function bubble(x,y,txt){const b=document.createElement('div');b.className='bubble';b.textContent=txt;b.style.left=x+'px';b.style.top=y+'px';$('#town').appendChild(b);setTimeout(()=>b.remove(),1700);}
 function spark(x,y,ch){const s=document.createElement('div');s.className='spark';s.textContent=ch;s.style.left=x+'px';s.style.top=y+'px';$('#town').appendChild(s);setTimeout(()=>s.remove(),1000);}
 let down=false,moved=0,start=null;
@@ -211,7 +270,7 @@ town.addEventListener('pointerdown',e=>{if(e.target.closest('.btn'))return;down=
 town.addEventListener('pointermove',e=>{if(!down)return;const p=pos(e);moved+=Math.hypot(p.x-P.tx,p.y-P.ty);P.tx=p.x;P.ty=p.y;});
 town.addEventListener('pointerup',e=>{if(!down)return;down=false;const p=pos(e);if(moved<24){const h=HOUSES.find(h=>p.x>=h.r[0]&&p.x<=h.r[2]&&p.y>=h.r[1]&&p.y<=h.r[3]);if(h){P.goal=h;P.tx=h.door[0];P.ty=h.door[1];S.tap();return;}const s=SURPRISE.find(s=>Math.hypot(p.x-s[0],p.y-s[1])<60);if(s){spark(s[0],s[1],s[2]);S.pop();}}});
 town.addEventListener('pointercancel',()=>down=false);
-function enter(h){if(!h.open){S.no();bubble(h.door[0],h.door[1]-70,'Скоро відчинимо 🔒');return;}if(h.id==='par'){$('#gate').classList.add('on');return;}S.pop();show(h.id);}
+function enter(h){if(!h.open){S.no();bubble(h.door[0],h.door[1]-70,T('soonB'));return;}if(h.id==='par'){$('#gate').classList.add('on');return;}S.pop();show(h.id);}
 let last=performance.now();
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
  if(cur==='town'){const dx=P.tx-P.x,dy=P.ty-P.y,d=Math.hypot(dx,dy);let moving=d>6;
@@ -219,8 +278,24 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   else if(P.goal){const g=P.goal;P.goal=null;enter(g);}
   P.x=Math.max(30,Math.min(W-30,P.x));P.y=Math.max(70,Math.min(H-10,P.y));
   const bob=moving?Math.abs(Math.sin(t/90))*9:Math.sin(t/400)*2,rot=moving?Math.sin(t/90)*5:0;
-  pet.style.transform=`translate(${P.x-pet.offsetWidth/2}px,${P.y-92-bob}px) scaleX(${P.face}) rotate(${rot}deg)`;pet.style.zIndex=Math.round(P.y);}
+  me.style.transform=`translate(${P.x-me.offsetWidth/2}px,${P.y-124-bob}px) scaleX(${P.face}) rotate(${rot*.6}deg)`;me.style.zIndex=Math.round(P.y);
+  const qx=P.x-P.face*70,qy=P.y+4,ex=qx-Q.x,ey=qy-Q.y,ed=Math.hypot(ex,ey),qm=ed>8;if(qm){const v=Math.min(ed,(ed>120?420:300)*dt);Q.x+=ex/ed*v;Q.y+=ey/ed*v;if(Math.abs(ex)>3)Q.face=ex<0?-1:1;}else Q.face=P.face;
+  const qb=qm?Math.abs(Math.sin(t/70))*8:Math.sin(t/350)*2;pet.style.transform=`translate(${Q.x-pet.offsetWidth/2}px,${Q.y-60-qb}px) scaleX(${Q.face}) rotate(${qm?Math.sin(t/70)*6:0}deg)`;pet.style.zIndex=Math.round(Q.y);}
+  wxT+=dt;if(wxT>WX[wxi][1]){wxT=0;wxi=(wxi+1)%WX.length;setWx(WX[wxi][0]);}
+  const um=$('#umb');if(um.style.display!=='none'){um.style.transform=`translate(${P.x-30}px,${P.y-(wx==='snow'?96:196)}px)`;um.style.zIndex=Math.round(P.y)+1;}
+  NP.forEach(n=>{if(n.hide>0){n.hide-=dt;n.a.style.opacity=n.b.style.opacity=n.hide>.4?0:1;if(n.hide>0)return;}
+   if(!n.goal)n.goal=HOUSES[Math.random()*HOUSES.length|0];const gx=n.goal.door[0],gy=n.goal.door[1],dx=gx-n.x,dy=gy-n.y,d=Math.hypot(dx,dy);
+   if(d>5){const v=Math.min(d,n.sp*dt);n.x+=dx/d*v;n.y+=dy/d*v;if(Math.abs(dx)>3)n.face=dx<0?-1:1;}else{n.goal=null;n.hide=2.5+Math.random()*4;n.a.style.opacity=n.b.style.opacity=0;}
+   const ex=n.x-n.face*56-n.qx,ey=n.y+4-n.qy,ed=Math.hypot(ex,ey);if(ed>6){const v=Math.min(ed,230*dt);n.qx+=ex/ed*v;n.qy+=ey/ed*v;}
+   if(Math.hypot(n.x-P.x,n.y-P.y)<125&&t-n.greet>15000&&!$('#pick').classList.contains('on')){n.greet=t;bubble(n.x,n.y-112,'👋 '+T('hi'));S.pop();say(T('hi'));}
+   const hop=t-n.greet<700?Math.abs(Math.sin((t-n.greet)/110))*20:0,nb=Math.abs(Math.sin(t/100+n.ph))*6;
+   n.a.style.transform=`translate(${n.x-n.a.offsetWidth/2}px,${n.y-104-nb-hop}px) scaleX(${n.face})`;n.a.style.zIndex=Math.round(n.y);
+   n.b.style.transform=`translate(${n.qx-n.b.offsetWidth/2}px,${n.qy-50-Math.abs(Math.sin(t/80+n.ph))*6}px) scaleX(${n.face})`;n.b.style.zIndex=Math.round(n.qy);});
  requestAnimationFrame(loop);}
+const NP=[];
+function npcs(){NP.forEach(n=>{n.a.remove();n.b.remove();});NP.length=0;const kids=['kid1','kid2','kid3','kid4','kid5','kid6'].filter(k=>k!==meName).sort(()=>Math.random()-.5).slice(0,4),pets=['dog','cat','bunny'];
+ kids.forEach((k,i)=>{const a=document.createElement('img'),b=document.createElement('img');a.className=b.className='pet npc';a.style.height='104px';b.style.height='50px';a.src='a/'+k+'.png';b.src='a/'+pets[(i+1)%3]+'.png';town.append(a,b);const h=HOUSES[(i*4+2)%HOUSES.length];NP.push({a,b,x:h.door[0],y:h.door[1],qx:h.door[0]-50,qy:h.door[1],face:1,goal:null,hide:i*1.2,greet:-99999,sp:80+i*14,ph:i*1.7});});}
+applyLang();setWx('sun');if(meName&&petName)npcs();
 requestAnimationFrame(loop);
 /* ---------- кінотеатр ---------- */
 const cv=$('#cvid'),cp=$('#cplay');
@@ -262,12 +337,13 @@ function thumbs(){let a=[];try{a=JSON.parse(store('album')||'[]')}catch(e){}$('#
 $('#asave').addEventListener('click',()=>{S.win();const t=document.createElement('canvas');t.width=224;t.height=126;t.getContext('2d').drawImage(paper,0,0,224,126);const a=thumbs();a.unshift(t.toDataURL('image/jpeg',.7));store('album',JSON.stringify(a.slice(0,5)));thumbs();});
 thumbs();
 /* ---------- батьки ---------- */
+$('#langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tap();lang=b.dataset.lang;store('lang',lang);applyLang();});
 const hold=$('#hold');let ht=null,hs=0;
 function hstop(){clearInterval(ht);ht=null;hold.querySelector('i').style.width='0';}
 hold.addEventListener('pointerdown',()=>{hs=Date.now();ht=setInterval(()=>{const p=(Date.now()-hs)/3000;hold.querySelector('i').style.width=Math.min(100,p*100)+'%';if(p>=1){hstop();$('#gate').classList.remove('on');$('#par').classList.add('on');}},50);});
 ['pointerup','pointerleave','pointercancel'].forEach(n=>hold.addEventListener(n,hstop));
 document.addEventListener('contextmenu',e=>e.preventDefault());
-window.__T={P,G,HOUSES,show,get cur(){return cur}};
+window.__T={P,Q,G,NP,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
 </script>
 </body>
 </html>
