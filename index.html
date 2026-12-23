@@ -168,8 +168,11 @@ img.ac{height:150px;margin:-75px 0 0 -60px}#aHed{height:115px;margin:-58px 0 0 -
 .bk.win{background:#BFE6FF!important;border:8px solid #fff;outline:3px solid rgba(0,0,0,.2);outline-offset:-3px}
 .bk.dor{border-radius:30px 30px 4px 4px}
 .bk.whl{border-radius:50%;background:#2B2D42!important;border:12px solid #2B2D42;box-shadow:inset 0 0 0 9px #9AA0AE}
-#bpal{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px;align-items:center}
-#bpal button{width:74px;height:74px;border-radius:18px;border:5px solid #fff;cursor:pointer;padding:0;font-size:36px;box-shadow:0 5px 0 rgba(0,0,0,.2);position:relative;background:#fff}
+.bk.lv,.bk.lh,.bk.ld,.bk.lu{background:none!important;border:none;box-shadow:none;border-radius:0;overflow:visible}
+.bk.lv::before,.bk.lh::before,.bk.ld::before,.bk.lu::before{content:'';position:absolute;left:50%;top:50%;width:14%;height:106%;margin:-53% 0 0 -7%;border-radius:8px;background:currentColor;box-shadow:inset -3px 0 0 rgba(0,0,0,.18)}
+.bk.lh::before{transform:rotate(90deg)}.bk.ld::before{transform:rotate(45deg);height:146%;margin-top:-73%}.bk.lu::before{transform:rotate(-45deg);height:146%;margin-top:-73%}
+#bpal{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;align-items:center}
+#bpal button{width:62px;height:62px;border-radius:16px;border:5px solid #fff;cursor:pointer;padding:0;font-size:36px;box-shadow:0 5px 0 rgba(0,0,0,.2);position:relative;background:#fff}
 #bpal button.sel{outline:6px solid #2B2D42;transform:translateY(-6px)}
 #bpal i{display:block;width:40px;height:40px;margin:auto;background:#6B7280}
 #bpal .sep{width:18px}
@@ -386,6 +389,7 @@ img.pl.tbl{height:74px}img.ti.tbl{height:62px}img.ti.baby{height:70px}img.ti.pet
     <div id="ztray"></div>
     <div id="zghost"></div>
     <div id="zwin">🎉❤️🏆</div>
+    <div id="zno" style="position:absolute;right:130px;top:36px;background:rgba(255,255,255,.9);border-radius:24px;padding:4px 18px;font-size:30px;font-weight:900;color:#2B2D42;pointer-events:none"></div>
     <button class="btn back" style="left:18px;top:18px" aria-label="Вийти в містечко">🏠</button>
     <button class="btn" id="zagain" style="right:18px;top:18px" aria-label="Почати спочатку">🔄</button>
   </div>
@@ -509,8 +513,8 @@ img.pl.tbl{height:74px}img.ti.tbl{height:62px}img.ti.baby{height:70px}img.ti.pet
         <li><b>Музична.</b> Вісім кольорових пластинок — ноти від низької до високої: торкайтеся й грайте. Угорі нотний стан: кожна зіграна нота з'являється на ньому на своєму місці й у кольорі своєї пластинки (коли рядок заповниться, він починається знову). Ліворуч шість квадратних кнопок зі стилями — джаз 🎷, поп 🎤, рок 🎸, народний 🪗, латино 💃, вальс 🌙: торкніться, і заграє барабанний ритм у цьому стилі; ще раз торкніться тієї самої кнопки — ритм вимкнеться, іншої — зміниться. Під ритм можна грати мелодію на пластинках. Праворуч чотири кнопки тембру — піаніно 🎹, скрипка 🎻, сопілка 🪈, робот 🤖: торкніться, і ті самі ноти зазвучать інакше. Нижче барабан, бубон і дзвіночок. Кнопка 🎵 угорі праворуч грає коротку мелодію й підсвічує пластинки — можна повторити за нею.</li>
         <li><b>Машинки.</b> Ви за кермом, дорога біжить назустріч. Дорога на п'ять смуг, вона то пряма, то плавно повертає ліворуч чи праворуч. Спершу машинка їде повільно, через 10, 20 і 30 секунд розганяється — щоб дитина встигла звикнути. Повільніші машинки ви обганяєте, швидші обганяють вас. Обабіч дороги — то поле з квітами, то містечко з будиночками, крамничками й людьми, то лісок. Ведіть пальцем або мишкою ліворуч-праворуч — машинка їде туди ж (на комп'ютері працюють і стрілки ← →). Збирайте зірочки ⭐: вісім зірочок — фініш 🏁. Якщо наїхати на перешкоду або зачепити іншу машинку, буде смішний «БУМ!», машинка трохи пригальмує й поїде далі — програти не можна. 🔄 — ще раз.</li>
         <li><b>Космос.</b> Ракета летить туди, куди ви торкнулися або ведете пальцем. Підлетіть до планети — її житель привітається. По небу літає зірочка. Час від часу хвилями прилітає піратська тарілка й краде її. Наздоженіть пірата ракетою: він злякається 😱, кине зірочку й утече, а зірочка знову літатиме вільно. П'ять урятованих зірочок — перемога 🏆. Програти не можна: пірат кружляє, доки його не наздоженуть. 🔄 — ще раз.</li>
-        <li><b>Зоопарк.</b> Вісім звіряток. Торкніться звірятка — воно підстрибне й подасть голос. Унизу їжа: перетягніть її пальцем або мишкою до звірятка. Якщо вгадали улюблену їжу — з'явиться сердечко ❤️; якщо ні — звірятко смішно похитає головою, і можна пробувати ще (програти не можна). Нагодували всіх вісьмох — свято 🏆. 🔄 — почати спочатку.</li>
-        <li><b>Конструктор.</b> Унизу вісім кольорів і шість форм: кубик, дах-трикутник, кружечок, віконце, двері, колесо. Виберіть колір і форму, а потім торкайтеся клітинок або ведіть пальцем — там з'являються деталі. Торкніться такої самої деталі ще раз — вона зникне. 🧽 — гумка (стирає все, по чому ведете), 🗑️ — прибрати все. Збудоване запам'ятовується.</li>
+        <li><b>Зоопарк.</b> Вісім звіряток. Торкніться звірятка — воно підстрибне й подасть голос. Унизу їжа: перетягніть її пальцем або мишкою до звірятка. Якщо вгадали улюблену їжу — з'явиться сердечко ❤️; якщо ні — звірятко смішно похитає головою, і можна пробувати ще (програти не можна). Нагодували всіх вісьмох — свято 🏆, і тоді кнопка 🔄 приводить нових звірят: усього десять наборів (зоопарк, ферма, савана, море, ліс, північ, птахи, комашки, далекі краї, динозаври й казкові). Число біля кнопки показує, який набір зараз. Якщо натиснути 🔄 раніше — той самий набір почнеться спочатку.</li>
+        <li><b>Конструктор.</b> Унизу вісім кольорів і десять деталей: кубик, дах-трикутник, кружечок, віконце, двері, колесо та чотири лінії — вертикальна, горизонтальна, навскіс праворуч і навскіс ліворуч (з ліній зручно складати букви, паркани, промінці, дахи). Виберіть колір і форму, а потім торкайтеся клітинок або ведіть пальцем — там з'являються деталі. Торкніться такої самої деталі ще раз — вона зникне. 🧽 — гумка (стирає все, по чому ведете), 🗑️ — прибрати все. Збудоване запам'ятовується.</li>
         <li><b>Навчальна.</b> Дві гри, перемикаються круглими кнопками вгорі. 🔢 «Рахуємо»: на екрані кілька предметів — торкніться цифри, скільки їх. 🔷 «Форми й кольори»: угорі фігура — знайдіть унизу таку саму за формою і кольором. Правильна відповідь дає зірочку ⭐; якщо помилилися, кнопка похитається, і можна пробувати ще. П'ять зірочок — свято, і гра починається знову.</li>
         <li><b>Виховання.</b> Угорі маленька історія в картинках (друг плаче; шкірка на землі; котик голодний; час спати; бабуся несе сумки; іграшки розкидані; квітка зів'яла), унизу два вчинки. Українською голос ще й каже, що сталося (кнопка 🔊 повторює; голос залежить від пристрою). Торкніться доброго вчинку — з'явиться сердечко ❤️ і наступна історія. Якщо вибрали інший — картинка «задумається» 🤔, і можна вибрати ще раз. Сім сердечок — свято. 🔄 — почати спочатку. Гарно проходити разом із дитиною й проговорювати, чому так.</li>
         <li><b>Прогулянки.</b> Довгий парк, який прокручується. Торкніться місця на доріжці — герой зі звірятком піде туди. Речі в пунктирному кружечку — знахідки: торкніться, герой підійде, і щось станеться (паросток розквітне, з яйця вилупиться курча, гусениця стане метеликом…). Угорі праворуч лічильник знахідок 🔍; усі дванадцять — кубок 🏆. Поспішати нікуди, програти не можна.</li>
@@ -863,9 +867,13 @@ addEventListener('appinstalled',()=>{$('#instok').textContent='✓ Ярлик д
 if(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone)$('#instok').textContent='✓ Відкрито з ярлика';
 $('#inst').addEventListener('click',async()=>{S.tap();if(dprompt){dprompt.prompt();try{await dprompt.userChoice}catch(e){}dprompt=null;}else{$('#insthelp').style.display='block';$('#insthelp').scrollIntoView({block:'nearest'});}});
 /* ---------- зоопарк ---------- */
-const ZOO=[['🐵','🍌',[700,560,.12]],['🐰','🥕',[900,1200,.1]],['🐘','🍎',[150,90,.5]],['🐧','🐟',[1200,800,.15]],['🦒','🌿',[500,420,.2]],['🐻','🍯',[180,120,.4]],['🦁','🍖',[220,110,.55]],['🐼','🎋',[420,340,.25]]];
+const ZSETS=[['🐵🍌','🐰🥕','🐘🍎','🐧🐟','🦒🌿','🐻🍯','🦁🍖','🐼🎋'],['🐶🦴','🐱🥛','🐹🌰','🐔🌽','🐴🥕','🐮🌿','🐷🍎','🐑🌾'],['🐯🍖','🦓🌿','🦛🍉','🐊🐟','🦜🥜','🐒🍌','🦏🥬','🐫🌵'],['🐬🐟','🦭🦑','🐢🥬','🦈🍖','🐙🦀','🦦🐚','🐧🦐','🦩🌿'],['🦊🍇','🐺🍖','🦌🌿','🐿️🌰','🦔🍄','🦉🐛','🐗🌽','🐻🍯'],['🐻‍❄️🐟','🦌🌿','🦭🦑','🐧🦐','🦊🥚','🐺🍖','🦉🐛','🐇🥕'],['🦆🍞','🦢🌿','🦜🥜','🦉🐛','🐓🌽','🦚🍇','🕊️🌾','🦅🐟'],['🐝🌸','🦋🌺','🐜🍰','🐞🍃','🐌🥬','🐛🍎','🐸🪰','🦎🦗'],['🦘🌿','🐨🍃','🦥🥬','🐼🎋','🦙🌾','🦫🪵','🦝🍇','🦨🥚'],['🦕🌿','🦖🍖','🐉🌶️','🦄🌈','🦣🥬','🦤🥜','🐲🍄','🦬🌾']];
+const ZSND=[[700,560,.12],[900,1200,.1],[150,90,.5],[1200,800,.15],[500,420,.2],[180,120,.4],[220,110,.55],[420,340,.25]];
+const zseg=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+function zsplit(p){const g=zseg?[...zseg.segment(p)].map(x=>x.segment):[...p];return [g.slice(0,-1).join(''),g[g.length-1]];}
+let zset=(+(store('zset')||0)||0)%ZSETS.length,ZOO=[];function zload(){ZOO=ZSETS[zset].map((p,i)=>{const a=zsplit(p);return [a[0],a[1],ZSND[i]];});}zload();
 let zfed=[],zdrag=null;
-function zooDraw(){$('#zpens').innerHTML=ZOO.map((a,i)=>`<div class="zpen${zfed.includes(i)?' fed':''}" data-i="${i}" style="left:${222+(i%4)*300}px;top:${178+Math.floor(i/4)*250}px" role="button" aria-label="Звірятко ${i+1}"><span>${a[0]}</span></div>`).join('');const fd=ZOO.map(a=>a[1]);[fd[2],fd[5],fd[0],fd[7],fd[1],fd[4],fd[6],fd[3]].forEach((f,k,arr)=>{});$('#ztray').innerHTML=[2,5,0,7,1,4,6,3].map(i=>`<div data-f="${i}">${ZOO[i][1]}</div>`).join('');$('#zwin').style.display='none';}
+function zooDraw(){$('#zpens').innerHTML=ZOO.map((a,i)=>`<div class="zpen${zfed.includes(i)?' fed':''}" data-i="${i}" style="left:${222+(i%4)*300}px;top:${178+Math.floor(i/4)*250}px" role="button" aria-label="Звірятко ${i+1}"><span>${a[0]}</span></div>`).join('');const fd=ZOO.map(a=>a[1]);[fd[2],fd[5],fd[0],fd[7],fd[1],fd[4],fd[6],fd[3]].forEach((f,k,arr)=>{});$('#ztray').innerHTML=[2,5,0,7,1,4,6,3].map(i=>`<div data-f="${i}">${ZOO[i][1]}</div>`).join('');$('#zwin').style.display='none';$('#zno').textContent=(zset+1)+' / '+ZSETS.length;}
 function zanim(el,c){el.classList.remove('hop','no');void el.offsetWidth;el.classList.add(c);}
 function zvoice(i){const v=ZOO[i][2];beep(v[0],v[1],v[2],i%2?'triangle':'sawtooth',.14);}
 zooDraw();
@@ -874,14 +882,14 @@ $('#ztray').addEventListener('pointerdown',e=>{const f=e.target.closest('[data-f
 $('#zoo').addEventListener('pointermove',e=>{if(zdrag===null)return;const q=pos(e);$('#zghost').style.transform=`translate(${q.x}px,${q.y}px)`;});
 function zend(e){if(zdrag===null)return;const q=pos(e),f=zdrag;zdrag=null;$('#zghost').style.display='none';let best=-1,bd=150;ZOO.forEach((a,i)=>{const d=Math.hypot(222+(i%4)*300-q.x,178+Math.floor(i/4)*250-q.y);if(d<bd){bd=d;best=i;}});if(best<0)return;const pen=$$('.zpen')[best];if(best===f){if(!zfed.includes(best)){zfed.push(best);earn(1);}pen.classList.add('fed');zanim(pen,'hop');S.pop();zvoice(best);if(zfed.length===ZOO.length){$('#zwin').style.display='block';S.win();}}else{zanim(pen,'no');S.no();}}
 $('#zoo').addEventListener('pointerup',zend);$('#zoo').addEventListener('pointercancel',zend);
-$('#zagain').addEventListener('click',()=>{S.tap();zfed=[];zooDraw();});
+$('#zagain').addEventListener('click',()=>{S.tap();if(zfed.length===ZOO.length){zset=(zset+1)%ZSETS.length;store('zset',String(zset));zload();}zfed=[];zooDraw();});
 /* ---------- конструктор ---------- */
-const BCOL=['#E5484D','#F5803E','#F2C230','#46A758','#3E8BFF','#7B5BD6','#E85BB5','#8B5E3C'],BSH=['sq','tri','rnd','win','dor','whl'];
+const BCOL=['#E5484D','#F5803E','#F2C230','#46A758','#3E8BFF','#7B5BD6','#E85BB5','#8B5E3C'],BSH=['sq','tri','rnd','win','dor','whl','lv','lh','ld','lu'];
 let bcol=0,bsh='sq',berase=false,blocks={},bdown=false,blast='';
 try{blocks=JSON.parse(store('blocks')||'{}')}catch(e){}
-$('#bpal').innerHTML=BCOL.map((c,i)=>`<button data-c="${i}" style="background:${c}" aria-label="Колір ${i+1}"></button>`).join('')+'<span class="sep"></span>'+BSH.map(h=>`<button data-s="${h}" aria-label="Форма ${h}"><i class="bk ${h}" style="position:static;width:44px;height:44px;margin:auto"></i></button>`).join('');
-function bpalDraw(){$$('#bpal [data-c]').forEach(b=>b.classList.toggle('sel',+b.dataset.c===bcol&&!berase));$$('#bpal [data-s]').forEach(b=>{b.classList.toggle('sel',b.dataset.s===bsh&&!berase);b.firstChild.style.background=BCOL[bcol];});$('#berase').style.outline=berase?'6px solid #2B2D42':'';}
-function bdraw(){$('#bgrid').innerHTML=Object.entries(blocks).map(([k,v])=>{const[x,y]=k.split('_');return `<div class="bk ${v[1]}" style="left:${x*64}px;top:${y*64}px;background:${BCOL[v[0]]}"></div>`}).join('');}
+$('#bpal').innerHTML=BCOL.map((c,i)=>`<button data-c="${i}" style="background:${c}" aria-label="Колір ${i+1}"></button>`).join('')+'<span class="sep"></span>'+BSH.map(h=>`<button data-s="${h}" aria-label="Форма ${h}"><i class="bk ${h}" style="position:relative;display:block;width:38px;height:38px;margin:auto"></i></button>`).join('');
+function bpalDraw(){$$('#bpal [data-c]').forEach(b=>b.classList.toggle('sel',+b.dataset.c===bcol&&!berase));$$('#bpal [data-s]').forEach(b=>{b.classList.toggle('sel',b.dataset.s===bsh&&!berase);b.firstChild.style.background=BCOL[bcol];b.firstChild.style.color=BCOL[bcol];});$('#berase').style.outline=berase?'6px solid #2B2D42':'';}
+function bdraw(){$('#bgrid').innerHTML=Object.entries(blocks).map(([k,v])=>{const[x,y]=k.split('_');return `<div class="bk ${v[1]}" style="left:${x*64}px;top:${y*64}px;background:${BCOL[v[0]]};color:${BCOL[v[0]]}"></div>`}).join('');}
 function bput(e,first){const r=$('#bgrid').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*16),y=Math.floor((e.clientY-r.top)/r.height*9);if(x<0||x>15||y<0||y>8)return;const k=x+'_'+y;if(!first&&k===blast)return;blast=k;if(berase||(first&&blocks[k]&&blocks[k][0]===bcol&&blocks[k][1]===bsh)){if(blocks[k]){delete blocks[k];S.no();}}else{blocks[k]=[bcol,bsh];S.tap();}store('blocks',JSON.stringify(blocks));bdraw();}
 bpalDraw();bdraw();
 $('#bpal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tap();berase=false;if(b.dataset.c!==undefined)bcol=+b.dataset.c;else bsh=b.dataset.s;bpalDraw();});
@@ -928,7 +936,7 @@ function hstop(){clearInterval(ht);ht=null;hold.querySelector('i').style.width='
 hold.addEventListener('pointerdown',()=>{hs=Date.now();ht=setInterval(()=>{const p=(Date.now()-hs)/3000;hold.querySelector('i').style.width=Math.min(100,p*100)+'%';if(p>=1){hstop();$('#gate').classList.remove('on');$('#par').classList.add('on');}},50);});
 ['pointerup','pointerleave','pointercancel'].forEach(n=>hold.addEventListener(n,hstop));
 document.addEventListener('contextmenu',e=>e.preventDefault());
-window.__T={P,Q,G,NP,E,shopDraw,LP,L,K,PK,PIT,get zfed(){return zfed},get blocks(){return blocks},curveAt,LANES,SP,C,get tscene(){return tscene},get own(){return own},get hasUmb(){return hasUmb},get placed(){return placed},EX,bird,NODES,ADJ,route,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
+window.__T={P,Q,G,NP,get zset(){return zset},E,shopDraw,LP,L,K,PK,PIT,get zfed(){return zfed},get blocks(){return blocks},curveAt,LANES,SP,C,get tscene(){return tscene},get own(){return own},get hasUmb(){return hasUmb},get placed(){return placed},EX,bird,NODES,ADJ,route,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
 </script>
 </body>
 </html>
