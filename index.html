@@ -45,7 +45,7 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 #cplay{position:absolute;left:621px;top:229px;width:100px;height:100px;font-size:50px;z-index:26}
 /* game */
 #gvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#zeb{position:absolute;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:8px solid #fff;display:none;cursor:pointer;box-shadow:0 0 0 6px #F0604D,0 10px 18px rgba(0,0,0,.4);animation:zin .3s}
+#zeb{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:6px solid #fff;display:none;cursor:pointer;box-shadow:0 0 0 6px #F0604D,0 10px 18px rgba(0,0,0,.4);animation:zin .3s}
 @keyframes zin{from{transform:scale(.2)}to{transform:scale(1)}}
 #lion{position:absolute;left:60px;top:450px;height:250px;pointer-events:none;transition:left 1.2s ease-out}
 #lion.tumble{animation:tumble 1.9s ease-in forwards}
@@ -66,6 +66,25 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 #pal button.sel{outline:7px solid #2B2D42;transform:scale(1.08)}
 #thumbs{position:absolute;right:18px;top:130px;width:112px;display:flex;flex-direction:column;gap:12px}
 #thumbs img{width:112px;height:63px;border:4px solid #fff;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.3);background:#fff}
+/* лялькова */
+#dtray{position:absolute;left:0;right:0;bottom:0;height:128px;background:rgba(255,255,255,.9);border-top:6px solid #FF6FA8;display:flex;align-items:center;gap:14px;padding:0 18px 0 300px;overflow:hidden}
+#dtabs{position:absolute;left:14px;bottom:18px;display:flex;gap:10px;z-index:1600}
+#dtabs button{width:84px;height:84px;border-radius:50%;border:5px solid #FF6FA8;background:#fff;font-size:40px;cursor:pointer;padding:0}
+#dtabs button.sel{background:#FFE1EE;outline:5px solid #2B2D42}
+.ti{height:108px;cursor:grab;flex:none;touch-action:none}
+div.ti{font-size:74px;line-height:108px;height:108px}
+.pl{position:absolute;transform:translate(-50%,-88%);cursor:grab;touch-action:none;filter:drop-shadow(0 6px 5px rgba(0,0,0,.3))}
+img.pl{height:150px}img.pl.t{height:130px}div.pl{font-size:70px;line-height:1}
+/* крамничка */
+#sgrid{position:absolute;left:222px;top:96px;width:900px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px;background:rgba(255,255,255,.88);border:6px solid #F0604D;border-radius:36px;padding:22px}
+#sgrid button{height:128px;border-radius:26px;border:5px solid #FFD9A8;background:#FFF7EA;font-size:72px;line-height:1;cursor:pointer;padding:0;position:relative}
+#sgrid button:active{transform:scale(.9)}
+#sgrid button.own{border-color:#35A853;background:#E9F8EE}
+#sgrid button.own::after{content:'✓';position:absolute;right:6px;top:2px;font-size:30px;color:#35A853;font-weight:900}
+#sumb{position:absolute;left:222px;top:438px;width:900px;height:120px;border-radius:30px;border:6px solid #3F7FE0;background:rgba(255,255,255,.9);font-size:64px;cursor:pointer;font-family:inherit}
+#sumb.own{background:#E6F0FF}
+#sbag{position:absolute;left:222px;top:580px;width:900px;min-height:96px;border-radius:30px;background:rgba(43,45,66,.82);color:#fff;font-size:56px;line-height:96px;padding:0 24px;letter-spacing:6px;white-space:nowrap;overflow:hidden}
+#mine{position:absolute;left:14px;bottom:10px;font-size:40px;letter-spacing:2px;pointer-events:none;z-index:890;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
 /* parents */
 #par .box{background:#fff;color:#2B2D42;border-radius:30px;padding:26px 40px;max-width:1080px;text-align:left;font-size:23px;line-height:1.38;max-height:700px;overflow:auto;touch-action:pan-y}
 #par h2{margin:0 0 10px;font-size:36px}
@@ -114,6 +133,7 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
     <button class="btn" id="bPet" style="right:18px;top:18px" aria-label="Змінити героя і звірятко">🧒</button>
     <img class="pet grown" id="mom" src="a/mom.png" alt="">
     <img class="pet grown" id="dad" src="a/dad.png" alt="">
+    <div id="mine"></div>
     <div id="umb">☂️</div>
     <div id="bow">🌈</div>
     <div id="wx"></div>
@@ -153,6 +173,25 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
     <button class="btn back" style="left:18px;top:18px" aria-label="Вийти в містечко">🏠</button>
     <button class="btn" id="asave" style="right:18px;top:18px" aria-label="Зберегти малюнок">💾</button>
     <button class="btn" id="aclear" style="left:18px;top:126px" aria-label="Чистий аркуш">🗑️</button>
+  </div>
+
+  <!-- ЛЯЛЬКОВА -->
+  <div class="screen" id="dolls">
+    <img class="bg" src="a/dollhouse.jpg" alt="">
+    <div id="dstage"></div>
+    <div id="dtray"></div>
+    <div id="dtabs"><button data-cat="d" class="sel" aria-label="Ляльки">👧</button><button data-cat="t" aria-label="Меблі та іграшки">🛋️</button><button data-cat="s" aria-label="Мої наліпки">⭐</button></div>
+    <button class="btn back" style="left:18px;top:18px" aria-label="Вийти в містечко">🏠</button>
+    <button class="btn" id="dclear" style="right:18px;top:18px" aria-label="Прибрати все">🗑️</button>
+  </div>
+
+  <!-- КРАМНИЧКА -->
+  <div class="screen" id="shop">
+    <div class="bg" style="background:radial-gradient(circle at 50% 0,#FFF3C9,#FFC86B 55%,#F08A4B)"></div>
+    <div id="sgrid"></div>
+    <button id="sumb" aria-label="Узяти парасольку">☂️</button>
+    <div id="sbag"></div>
+    <button class="btn back" style="left:18px;top:18px" aria-label="Вийти в містечко">🏠</button>
   </div>
 
   <!-- ВИБІР ЗВІРЯТКА -->
@@ -198,16 +237,18 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
         <li><b>Прогулянка.</b> Торкніться будь-якого місця на карті або ведіть пальцем (мишкою) — герой піде туди, а звірятко побіжить за ним.</li>
         <li><b>Вхід у будиночок.</b> Торкніться будиночка — герой дійде до дверей і зайде. Кнопка 🏠 у лівому верхньому куті завжди повертає в містечко.</li>
         <li><b>Кінотеатр.</b> Торкніться екрана — відео збільшиться майже на весь екран у кінотеатральній рамці й почне грати. Ще один дотик — пауза, ▶️ — продовжити. 🔍 — згорнути назад до зали.</li>
-        <li><b>Ігрова.</b> Біжить табун. Коли з'являється зебра, що посміхається, — торкніться її: угорі розквітає квіточка, а лев перечіплюється. П'ять квіточок — рівень пройдено. Програти не можна: якщо дитина не встигає, лев просто втомлюється. 🔄 — зіграти ще раз.</li>
+        <li><b>Ігрова.</b> Біжить табун. Коли з'являється зебра, що посміхається, — торкніться її: угорі розквітає квіточка, а лев перечіплюється. П'ять квіточок — рівень пройдено. Кружечок із зеброю невеликий і зникає через 2 секунди — треба встигнути. Програти не можна: якщо дитина не встигає, лев просто втомлюється. 🔄 — зіграти ще раз.</li>
         <li><b>Художник.</b> Унизу кольори, гумка 🧽 і товщина пензля ⚫. 💾 — зберегти малюнок (мініатюри праворуч), 🗑️ — чистий аркуш.</li>
+        <li><b>Крамничка.</b> Усе безкоштовно. Торкніться наліпки — вона ваша (з'являється позначка ✓, унизу в кошику і в лівому нижньому куті містечка). Ще один дотик — покласти назад. Кнопка ☂️ — узяти парасольку: тоді в дощ вона з'явиться над героєм.</li>
+        <li><b>Лялькова.</b> Унизу три кнопки: 👧 ляльки, 🛋️ меблі та іграшки, ⭐ мої наліпки з крамнички. Перетягніть будь-що пальцем чи мишкою в кімнату будиночка. Ляльки й меблі самі стають на підлогу кімнати, наліпки клеяться будь-де. Поставлене можна пересувати; щоб прибрати — перетягніть назад на нижню смужку. 🗑️ — прибрати все. Будиночок запам'ятовується.</li>
         <li><b>Живе містечко.</b> Інші діти зі звірятками ходять доріжками: одні заходять у будиночки, інші йдуть за край екрана і згодом повертаються зліва, справа чи знизу. Герой теж іде до будиночка доріжками, якщо торкнутися будиночка; якщо вести пальцем — іде куди завгодно. Коли герой проходить поруч, вони підстрибують, махають 👋 і вітаються голосом (голос залежить від пристрою: якщо потрібної мови в телефоні немає, вітання буде лише написом).</li>
         <li><b>Будинок для батьків.</b> Справжній «дорослий» будинок унизу посередині; біля входу стоять мама й тато. Торкніться будинку або батьків — вони зайдуть усередину, і відкриється вхід для дорослих (утримати кнопку 3 секунди).</li>
-        <li><b>Погода.</b> Сама змінюється по колу: сонце → дощик (над героєм з'являється парасолька) → веселка → сонце → сніг → вечір.</li>
+        <li><b>Погода.</b> Сама змінюється по колу: сонце → дощик (парасолька з'являється, якщо її взяли в крамничці) → веселка → сонце → сніг → вечір.</li>
         <li><b>Сюрпризи.</b> Дерева, ставок і клумби на карті відгукуються на дотик.</li>
       </ol>
       <h3>Що буде в повній версії</h3>
       <ul>
-        <li>Будиночки з табличкою «скоро»: казкова, музична, навчальна, виховання, конструктор, зоопарк, прогулянки, крамничка, лялькова, машинки й космос.</li>
+        <li>Будиночки з табличкою «скоро»: казкова, музична, навчальна, виховання, конструктор, зоопарк, прогулянки, машинки й космос.</li>
         <li>Вхід для батьків, підписка, ліміт часу на день і шість мов.</li>
         <li>Без реєстрації — прогулянка й по одній серії та грі; усе інше — за підпискою.</li>
       </ul>
@@ -247,9 +288,9 @@ const HOUSES=[
  {id:'build',r:[315,275,535,475],door:[438,476],lab:[425,254]},
  {id:'kind',r:[575,265,770,445],door:[672,454],lab:[672,246]},
  {id:'zoo',r:[810,275,1060,470],door:[925,462],lab:[935,256]},
- {id:'shop',r:[1080,305,1300,490],door:[1170,486],lab:[1190,288]},
+ {id:'shop',r:[1080,305,1300,490],door:[1170,486],lab:[1190,288],open:1},
  {id:'park',r:[55,505,300,720],door:[178,700],lab:[130,492]},
- {id:'dolls',r:[340,480,535,695],door:[440,694],lab:[440,466]},
+ {id:'dolls',r:[340,480,535,695],door:[440,694],lab:[440,466],open:1},
  {id:'par',r:[575,480,830,725],door:[672,704],lab:[672,468],open:1},
  {id:'cars',r:[850,505,1040,705],door:[905,712],lab:[945,490]},
  {id:'space',r:[1070,500,1300,705],door:[1128,710],lab:[1185,484]}];
@@ -279,9 +320,13 @@ let lang=store('lang')||'uk';if(!I[lang])lang='uk';const T=k=>I[lang][k];
 function applyLang(){$('#labels').innerHTML='';HOUSES.forEach(h=>{const d=document.createElement('div');d.className='label'+(h.open?'':' soon');d.textContent=h.open?T(h.id):T(h.id)+' · '+T('soon');d.style.left=h.lab[0]+'px';d.style.top=h.lab[1]+'px';$('#labels').appendChild(d);});
  $('#st1 h1').textContent=T('who');$('#st2 h1').textContent=T('pet');$('#win .t').textContent=T('win');$$('.langs button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===lang));document.documentElement.lang=lang;}
 function say(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang=T('sp');u.pitch=1.6;u.rate=1.05;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
+/* крамничка й наліпки */
+const STK=['⭐','🌈','❤️','🚀','🦄','🐱','🐶','🌸','🍓','🎈','🦋','🍭'];
+let own=[],hasUmb=store('umb')==='1';try{own=JSON.parse(store('own')||'[]')}catch(e){}
+function shopDraw(){$('#sgrid').innerHTML=STK.map((e,i)=>`<button data-i="${i}" class="${own.includes(e)?'own':''}" aria-label="Наліпка ${i+1}">${e}</button>`).join('');$('#sumb').classList.toggle('own',hasUmb);$('#sumb').textContent=hasUmb?'☂️ ✓':'☂️';$('#sbag').textContent=own.join('');$('#mine').textContent=own.join('');}
 /* погода */
 const WX=[['sun',26],['rain',15],['bow',10],['sun',22],['snow',15],['eve',14]];let wxi=0,wxT=0,wx='sun';
-function setWx(w){wx=w;const el=$('#wx');el.className=(w==='rain'||w==='snow'||w==='eve')?w:'';$('#bow').style.opacity=w==='bow'?1:0;$('#umb').style.display=(w==='rain'||w==='snow')?'block':'none';$('#umb').textContent=w==='snow'?'🧣':'☂️';}
+function setWx(w){wx=w;const el=$('#wx');el.className=(w==='rain'||w==='snow'||w==='eve')?w:'';$('#bow').style.opacity=w==='bow'?1:0;$('#umb').style.display=(w==='rain'&&hasUmb)?'block':'none';}
 const pet=$('#pet'),me=$('#me');let P={x:672,y:498,tx:672,ty:498,face:1,goal:null},Q={x:610,y:502,face:1},petName=store('pet')||'',meName=store('me')||'';
 function setMe(n){meName=n;store('me',n);me.src='a/'+n+'.png';$('#meC').src='a/'+n+'.png';}
 function step(n){$('#st1').classList.toggle('on',n===1);$('#st2').classList.toggle('on',n===2);}
@@ -311,7 +356,7 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   const qx=P.x-P.face*70,qy=P.y+4,ex=qx-Q.x,ey=qy-Q.y,ed=Math.hypot(ex,ey),qm=ed>8;if(qm){const v=Math.min(ed,(ed>120?200:130)*dt);Q.x+=ex/ed*v;Q.y+=ey/ed*v;if(Math.abs(ex)>3)Q.face=ex<0?-1:1;}else Q.face=P.face;
   const qb=qm?Math.abs(Math.sin(t/110))*7:Math.sin(t/350)*2;pet.style.transform=`translate(${Q.x-pet.offsetWidth/2}px,${Q.y-60-qb}px) scaleX(${Q.face}) rotate(${qm?Math.sin(t/110)*5:0}deg)`;pet.style.zIndex=Math.round(Q.y);}
   wxT+=dt;if(wxT>WX[wxi][1]){wxT=0;wxi=(wxi+1)%WX.length;setWx(WX[wxi][0]);}
-  const um=$('#umb');if(um.style.display!=='none'){um.style.transform=`translate(${P.x-30}px,${P.y-(wx==='snow'?96:196)}px)`;um.style.zIndex=Math.round(P.y)+1;}
+  const um=$('#umb');if(um.style.display!=='none'){um.style.transform=`translate(${P.x-30}px,${P.y-196}px)`;um.style.zIndex=Math.round(P.y)+1;}
   NP.forEach(n=>{if(n.hide>0){n.hide-=dt;n.a.style.opacity=n.b.style.opacity=n.hide>.4?0:1;if(n.hide>0)return;}
    if(!n.path||!n.path.length){if(n.walking){n.walking=0;n.hide=2.5+Math.random()*4;n.a.style.opacity=n.b.style.opacity=0;if(n.out){const e=EX[Math.random()*EX.length|0];n.x=n.qx=NODES[e].x;n.y=n.qy=NODES[e].y;}return;}n.out=Math.random()<.4;n.path=route(n.x,n.y,n.out?EX[Math.random()*EX.length|0]:HOUSES[Math.random()*HOUSES.length|0].node);n.walking=1;}
    const gx=n.path[0].x,gy=n.path[0].y,dx=gx-n.x,dy=gy-n.y,d=Math.hypot(dx,dy);
@@ -348,7 +393,7 @@ function hud(){$$('#hud span').forEach((s,i)=>s.classList.toggle('on',i<G.n));}
 function gameStop(){G.on=false;G.timers.forEach(clearTimeout);G.timers=[];$('#gvid').pause();zeb.style.display='none';}
 function gameStart(){gameStop();G.on=true;G.n=0;G.miss=0;G.state='run';hud();$('#win').classList.remove('on');$('#gagain').style.display='none';lion.className='';lion.style.left='60px';$('#buh').style.display='none';$('#gvid').play().catch(()=>{});later(nextZebra,1400);}
 function nextZebra(){if(!G.on)return;const s=SPOTS[Math.floor(Math.random()*SPOTS.length)];zeb.style.left=s[0]+'px';zeb.style.top=s[1]+'px';zeb.style.display='block';zeb.style.animation='none';void zeb.offsetWidth;zeb.style.animation='';
- G.hide=later(()=>{zeb.style.display='none';G.miss++;if(G.miss>=2){G.miss=0;G.state='tired';lion.src='a/lion_tired.png';later(()=>{G.state='run';},3200);later(nextZebra,3400);}else later(nextZebra,1100);},4200);}
+ G.hide=later(()=>{zeb.style.display='none';G.miss++;if(G.miss>=2){G.miss=0;G.state='tired';lion.src='a/lion_tired.png';later(()=>{G.state='run';},3200);later(nextZebra,3400);}else later(nextZebra,1100);},2000);}
 zeb.addEventListener('pointerdown',e=>{e.preventDefault();if(!G.on||zeb.style.display==='none')return;clearTimeout(G.hide);zeb.style.display='none';G.n++;G.miss=0;hud();S.pop();
  G.state='tumble';lion.src='a/lion_ball.png';lion.classList.add('tumble');$('#buh').style.display='block';later(()=>S.boing(),120);later(()=>$('#buh').style.display='none',700);
  if(G.n>=NEED){later(()=>{$('#win').classList.add('on');$('#gagain').style.display='flex';S.win();$('#gvid').pause();},900);return;}
@@ -371,6 +416,25 @@ $('#aclear').addEventListener('click',()=>{S.no();clearPaper();});
 function thumbs(){let a=[];try{a=JSON.parse(store('album')||'[]')}catch(e){}$('#thumbs').innerHTML='';a.forEach(u=>{const i=new Image();i.src=u;$('#thumbs').appendChild(i);});return a;}
 $('#asave').addEventListener('click',()=>{S.win();const t=document.createElement('canvas');t.width=224;t.height=126;t.getContext('2d').drawImage(paper,0,0,224,126);const a=thumbs();a.unshift(t.toDataURL('image/jpeg',.7));store('album',JSON.stringify(a.slice(0,5)));thumbs();});
 thumbs();
+/* ---------- крамничка ---------- */
+shopDraw();
+$('#sgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=STK[+b.dataset.i];if(own.includes(k)){own=own.filter(x=>x!==k);S.no();}else{own.push(k);S.pop();}store('own',JSON.stringify(own));shopDraw();if(dcat==='s')trayDraw();});
+$('#sumb').addEventListener('click',()=>{hasUmb=!hasUmb;store('umb',hasUmb?'1':'0');S.pop();shopDraw();setWx(wx);});
+/* ---------- лялькова ---------- */
+const DITEMS={d:['d1','d2','d3','d4','d5','d6'],t:['🛏️','🛋️','🪑','🧸','🪴','🖼️','📺','🛁','🚲','🎹']};let dcat='d',placed=[],dragEl=null;
+try{placed=JSON.parse(store('dolls')||'[]')}catch(e){}
+function mkItem(k,cls){let el;if(/^d\d$/.test(k)){el=document.createElement('img');el.src='a/'+k+'.png';el.draggable=false;}else{el=document.createElement('div');el.textContent=k;}el.classList.add(cls);el.dataset.k=k;return el;}
+function trayDraw(){const t=$('#dtray');t.innerHTML='';(dcat==='s'?own:DITEMS[dcat]).forEach(k=>t.appendChild(mkItem(k,'ti')));$$('#dtabs button').forEach(b=>b.classList.toggle('sel',b.dataset.cat===dcat));}
+function stageDraw(){const st=$('#dstage');st.innerHTML='';placed.forEach((p,i)=>{const el=mkItem(p.k,'pl');el.style.left=p.x+'px';el.style.top=p.y+'px';el.dataset.i=i;st.appendChild(el);});}
+function dsave(){placed=$$('#dstage .pl').map(el=>({k:el.dataset.k,x:parseFloat(el.style.left),y:parseFloat(el.style.top)}));store('dolls',JSON.stringify(placed));}
+trayDraw();stageDraw();
+$('#dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tap();dcat=b.dataset.cat;trayDraw();});
+$('#dclear').addEventListener('click',()=>{S.no();$('#dstage').innerHTML='';dsave();});
+const dsc=$('#dolls');
+dsc.addEventListener('pointerdown',e=>{const ti=e.target.closest('.ti'),pl=e.target.closest('.pl');if(!ti&&!pl)return;e.preventDefault();const p=pos(e);if(ti){dragEl=mkItem(ti.dataset.k,'pl');$('#dstage').appendChild(dragEl);S.tap();}else{dragEl=pl;$('#dstage').appendChild(pl);}dragEl.style.left=p.x+'px';dragEl.style.top=(ti?p.y+40:parseFloat(dragEl.style.top))+'px';dragEl._dy=ti?40:parseFloat(dragEl.style.top)-p.y;try{dsc.setPointerCapture(e.pointerId)}catch(_){}});
+dsc.addEventListener('pointermove',e=>{if(!dragEl)return;const p=pos(e);dragEl.style.left=p.x+'px';dragEl.style.top=(p.y+dragEl._dy)+'px';});
+function dend(e){if(!dragEl)return;const p=pos(e);if(p.y>628){dragEl.remove();S.no();}else{const k=dragEl.dataset.k;if(/^d\d$/.test(k)||DITEMS.t.includes(k)){dragEl.style.transition='top .18s';dragEl.style.top=(parseFloat(dragEl.style.top)<470?418:614)+'px';}S.pop();}dragEl=null;dsave();}
+dsc.addEventListener('pointerup',dend);dsc.addEventListener('pointercancel',dend);
 /* ---------- батьки ---------- */
 const LN=[['uk','Українська'],['en','English'],['pl','Polski'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['ja','日本語'],['zh','中文']];
 $$('.langs').forEach(d=>d.innerHTML=LN.map(([c,n])=>`<button data-lang="${c}">${n}</button>`).join(''));
@@ -380,7 +444,7 @@ function hstop(){clearInterval(ht);ht=null;hold.querySelector('i').style.width='
 hold.addEventListener('pointerdown',()=>{hs=Date.now();ht=setInterval(()=>{const p=(Date.now()-hs)/3000;hold.querySelector('i').style.width=Math.min(100,p*100)+'%';if(p>=1){hstop();$('#gate').classList.remove('on');$('#par').classList.add('on');}},50);});
 ['pointerup','pointerleave','pointercancel'].forEach(n=>hold.addEventListener(n,hstop));
 document.addEventListener('contextmenu',e=>e.preventDefault());
-window.__T={P,Q,G,NP,EX,bird,NODES,ADJ,route,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
+window.__T={P,Q,G,NP,get own(){return own},get hasUmb(){return hasUmb},get placed(){return placed},EX,bird,NODES,ADJ,route,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
 </script>
 </body>
 </html>
