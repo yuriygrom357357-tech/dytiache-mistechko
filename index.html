@@ -67,14 +67,20 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 #thumbs{position:absolute;right:18px;top:130px;width:112px;display:flex;flex-direction:column;gap:12px}
 #thumbs img{width:112px;height:63px;border:4px solid #fff;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.3);background:#fff}
 /* лялькова */
-#dtray{position:absolute;left:0;right:0;bottom:0;height:128px;background:rgba(255,255,255,.9);border-top:6px solid #FF6FA8;display:flex;align-items:center;gap:14px;padding:0 18px 0 300px;overflow:hidden}
+#dtray{position:absolute;left:0;right:0;bottom:0;height:128px;background:rgba(255,255,255,.9);border-top:6px solid #FF6FA8;display:flex;align-items:center;gap:12px;padding:0 18px 0 478px;overflow:hidden}
+#dnight{position:absolute;inset:0;background:linear-gradient(#0B1445,#27307A);mix-blend-mode:multiply;opacity:0;transition:opacity .8s;pointer-events:none}
+#dolls.night #dnight{opacity:.72}
+#dstars{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:40px;letter-spacing:150px;opacity:0;transition:opacity .8s;pointer-events:none}
+#dolls.night #dstars{opacity:1}
+#dolls.night .pl{filter:brightness(.8) drop-shadow(0 6px 5px rgba(0,0,0,.4))}
 #dtabs{position:absolute;left:14px;bottom:18px;display:flex;gap:10px;z-index:1600}
-#dtabs button{width:84px;height:84px;border-radius:50%;border:5px solid #FF6FA8;background:#fff;font-size:40px;cursor:pointer;padding:0}
+#dtabs button{width:82px;height:82px;border-radius:50%;border:5px solid #FF6FA8;background:#fff;font-size:40px;cursor:pointer;padding:0}
 #dtabs button.sel{background:#FFE1EE;outline:5px solid #2B2D42}
 .ti{height:108px;cursor:grab;flex:none;touch-action:none}
 div.ti{font-size:74px;line-height:108px;height:108px}
 .pl{position:absolute;transform:translate(-50%,-88%);cursor:grab;touch-action:none;filter:drop-shadow(0 6px 5px rgba(0,0,0,.3))}
-img.pl{height:150px}img.pl.t{height:130px}div.pl{font-size:70px;line-height:1}
+img.pl{height:125px}img.pl.big{height:158px}img.pl.baby{height:80px}img.pl.pet{height:72px}
+img.pl.tbl{height:74px}img.ti.tbl{height:62px}img.ti.baby{height:70px}img.ti.pet{height:70px}div.pl{font-size:70px;line-height:1}
 /* крамничка */
 #sgrid{position:absolute;left:222px;top:96px;width:900px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px;background:rgba(255,255,255,.88);border:6px solid #F0604D;border-radius:36px;padding:22px}
 #sgrid button{height:128px;border-radius:26px;border:5px solid #FFD9A8;background:#FFF7EA;font-size:72px;line-height:1;cursor:pointer;padding:0;position:relative}
@@ -178,11 +184,13 @@ img.pl{height:150px}img.pl.t{height:130px}div.pl{font-size:70px;line-height:1}
   <!-- ЛЯЛЬКОВА -->
   <div class="screen" id="dolls">
     <img class="bg" src="a/dollhouse.jpg" alt="">
+    <div id="dnight"></div><div id="dstars">⭐ 🌙 ⭐</div>
     <div id="dstage"></div>
     <div id="dtray"></div>
-    <div id="dtabs"><button data-cat="d" class="sel" aria-label="Ляльки">👧</button><button data-cat="t" aria-label="Меблі та іграшки">🛋️</button><button data-cat="s" aria-label="Мої наліпки">⭐</button></div>
+    <div id="dtabs"><button data-cat="d" class="sel" aria-label="Ляльки">👧</button><button data-cat="a" aria-label="Звірята">🐶</button><button data-cat="t" aria-label="Меблі та іграшки">🛋️</button><button data-cat="f" aria-label="Їжа">🍎</button><button data-cat="s" aria-label="Мої наліпки">⭐</button></div>
     <button class="btn back" style="left:18px;top:18px" aria-label="Вийти в містечко">🏠</button>
     <button class="btn" id="dclear" style="right:18px;top:18px" aria-label="Прибрати все">🗑️</button>
+    <button class="btn" id="dday" style="right:126px;top:18px" aria-label="День або ніч">🌙</button>
   </div>
 
   <!-- КРАМНИЧКА -->
@@ -240,7 +248,7 @@ img.pl{height:150px}img.pl.t{height:130px}div.pl{font-size:70px;line-height:1}
         <li><b>Ігрова.</b> Біжить табун. Коли з'являється зебра, що посміхається, — торкніться її: угорі розквітає квіточка, а лев перечіплюється. П'ять квіточок — рівень пройдено. Кружечок із зеброю невеликий і зникає через 2 секунди — треба встигнути. Програти не можна: якщо дитина не встигає, лев просто втомлюється. 🔄 — зіграти ще раз.</li>
         <li><b>Художник.</b> Унизу кольори, гумка 🧽 і товщина пензля ⚫. 💾 — зберегти малюнок (мініатюри праворуч), 🗑️ — чистий аркуш.</li>
         <li><b>Крамничка.</b> Усе безкоштовно. Торкніться наліпки — вона ваша (з'являється позначка ✓, унизу в кошику і в лівому нижньому куті містечка). Ще один дотик — покласти назад. Кнопка ☂️ — узяти парасольку: тоді в дощ вона з'явиться над героєм.</li>
-        <li><b>Лялькова.</b> Унизу три кнопки: 👧 ляльки, 🛋️ меблі та іграшки, ⭐ мої наліпки з крамнички. Перетягніть будь-що пальцем чи мишкою в кімнату будиночка. Ляльки й меблі самі стають на підлогу кімнати, наліпки клеяться будь-де. Поставлене можна пересувати; щоб прибрати — перетягніть назад на нижню смужку. 🗑️ — прибрати все. Будиночок запам'ятовується.</li>
+        <li><b>Лялькова.</b> Унизу п'ять кнопок: 👧 ляльки (мама, тато, бабуся, діти, маленький пупсик), 🐶 звірята, 🛋️ меблі та іграшки, 🍎 їжа, ⭐ мої наліпки з крамнички. Кнопка 🌙 угорі вмикає ніч у будиночку, ☀️ — повертає день. Перетягніть будь-що пальцем чи мишкою в кімнату будиночка. Ляльки, звірята й меблі самі стають на підлогу кімнати; їжу, комп'ютер і наліпки можна класти будь-де — наприклад, на стіл. Поставлене можна пересувати; щоб прибрати — перетягніть назад на нижню смужку. 🗑️ — прибрати все. Будиночок запам'ятовується.</li>
         <li><b>Живе містечко.</b> Інші діти зі звірятками ходять доріжками: одні заходять у будиночки, інші йдуть за край екрана і згодом повертаються зліва, справа чи знизу. Герой теж іде до будиночка доріжками, якщо торкнутися будиночка; якщо вести пальцем — іде куди завгодно. Коли герой проходить поруч, вони підстрибують, махають 👋 і вітаються голосом (голос залежить від пристрою: якщо потрібної мови в телефоні немає, вітання буде лише написом).</li>
         <li><b>Будинок для батьків.</b> Справжній «дорослий» будинок унизу посередині; біля входу стоять мама й тато. Торкніться будинку або батьків — вони зайдуть усередину, і відкриється вхід для дорослих (утримати кнопку 3 секунди).</li>
         <li><b>Погода.</b> Сама змінюється по колу: сонце → дощик (парасолька з'являється, якщо її взяли в крамничці) → веселка → сонце → сніг → вечір.</li>
@@ -421,19 +429,22 @@ shopDraw();
 $('#sgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=STK[+b.dataset.i];if(own.includes(k)){own=own.filter(x=>x!==k);S.no();}else{own.push(k);S.pop();}store('own',JSON.stringify(own));shopDraw();if(dcat==='s')trayDraw();});
 $('#sumb').addEventListener('click',()=>{hasUmb=!hasUmb;store('umb',hasUmb?'1':'0');S.pop();shopDraw();setWx(wx);});
 /* ---------- лялькова ---------- */
-const DITEMS={d:['d1','d2','d3','d4','d5','d6'],t:['🛏️','🛋️','🪑','🧸','🪴','🖼️','📺','🛁','🚲','🎹']};let dcat='d',placed=[],dragEl=null;
+const DITEMS={d:['mom','dad','d5','d1','d2','d3','d4','d6'],a:['dog','cat','bunny','🐹','🦜','🐢','🐠'],f:['🍎','🍌','🍓','🥕','🍞','🧀','🥛','🍲','🥞','🍰','🍪','🍦'],t:['🛏️','🛋️','table','🖥️','🪑','🧸','🪴','🖼️','📺','🛁','🚲','🎹']};let dcat='d',placed=[],dragEl=null;
 try{placed=JSON.parse(store('dolls')||'[]')}catch(e){}
-function mkItem(k,cls){let el;if(/^d\d$/.test(k)){el=document.createElement('img');el.src='a/'+k+'.png';el.draggable=false;}else{el=document.createElement('div');el.textContent=k;}el.classList.add(cls);el.dataset.k=k;return el;}
+const IMG=['table','d1','d2','d3','d4','d5','d6','mom','dad','dog','cat','bunny'];
+function mkItem(k,cls){let el;if(IMG.includes(k)){el=document.createElement('img');el.src='a/'+k+'.png';el.draggable=false;if(k==='mom'||k==='dad')el.classList.add('big');if(k==='d6')el.classList.add('baby');if(DITEMS.a.includes(k))el.classList.add('pet');if(k==='table')el.classList.add('tbl');}else{el=document.createElement('div');el.textContent=k;}el.classList.add(cls);el.dataset.k=k;return el;}
 function trayDraw(){const t=$('#dtray');t.innerHTML='';(dcat==='s'?own:DITEMS[dcat]).forEach(k=>t.appendChild(mkItem(k,'ti')));$$('#dtabs button').forEach(b=>b.classList.toggle('sel',b.dataset.cat===dcat));}
 function stageDraw(){const st=$('#dstage');st.innerHTML='';placed.forEach((p,i)=>{const el=mkItem(p.k,'pl');el.style.left=p.x+'px';el.style.top=p.y+'px';el.dataset.i=i;st.appendChild(el);});}
 function dsave(){placed=$$('#dstage .pl').map(el=>({k:el.dataset.k,x:parseFloat(el.style.left),y:parseFloat(el.style.top)}));store('dolls',JSON.stringify(placed));}
 trayDraw();stageDraw();
 $('#dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tap();dcat=b.dataset.cat;trayDraw();});
+function dnight(on){$('#dolls').classList.toggle('night',on);$('#dday').textContent=on?'☀️':'🌙';store('dnight',on?'1':'0');}
+dnight(store('dnight')==='1');$('#dday').addEventListener('click',()=>{S.tap();dnight(!$('#dolls').classList.contains('night'));});
 $('#dclear').addEventListener('click',()=>{S.no();$('#dstage').innerHTML='';dsave();});
 const dsc=$('#dolls');
 dsc.addEventListener('pointerdown',e=>{const ti=e.target.closest('.ti'),pl=e.target.closest('.pl');if(!ti&&!pl)return;e.preventDefault();const p=pos(e);if(ti){dragEl=mkItem(ti.dataset.k,'pl');$('#dstage').appendChild(dragEl);S.tap();}else{dragEl=pl;$('#dstage').appendChild(pl);}dragEl.style.left=p.x+'px';dragEl.style.top=(ti?p.y+40:parseFloat(dragEl.style.top))+'px';dragEl._dy=ti?40:parseFloat(dragEl.style.top)-p.y;try{dsc.setPointerCapture(e.pointerId)}catch(_){}});
 dsc.addEventListener('pointermove',e=>{if(!dragEl)return;const p=pos(e);dragEl.style.left=p.x+'px';dragEl.style.top=(p.y+dragEl._dy)+'px';});
-function dend(e){if(!dragEl)return;const p=pos(e);if(p.y>628){dragEl.remove();S.no();}else{const k=dragEl.dataset.k;if(/^d\d$/.test(k)||DITEMS.t.includes(k)){dragEl.style.transition='top .18s';dragEl.style.top=(parseFloat(dragEl.style.top)<470?418:614)+'px';}S.pop();}dragEl=null;dsave();}
+function dend(e){if(!dragEl)return;const p=pos(e);if(p.y>628){dragEl.remove();S.no();}else{const k=dragEl.dataset.k;if(DITEMS.d.includes(k)||DITEMS.a.includes(k)||(DITEMS.t.includes(k)&&k!=='🖥️')){dragEl.style.transition='top .18s';dragEl.style.top=(parseFloat(dragEl.style.top)<470?418:614)+'px';}S.pop();}dragEl=null;dsave();}
 dsc.addEventListener('pointerup',dend);dsc.addEventListener('pointercancel',dend);
 /* ---------- батьки ---------- */
 const LN=[['uk','Українська'],['en','English'],['pl','Polski'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['ja','日本語'],['zh','中文']];
