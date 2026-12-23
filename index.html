@@ -30,7 +30,13 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 @keyframes fly{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-190%) scale(1.3);opacity:0}}
 /* cinema */
 #cvid{position:absolute;left:483px;top:180px;width:383px;height:207px;object-fit:cover;background:#fdf6e3;transition:all .35s}
-#cinema.big #cvid{left:0;top:0;width:1344px;height:756px;background:#000;object-fit:contain;z-index:25}
+#cinema.big #cvid{left:82px;top:48px;width:1180px;height:664px;background:#000;object-fit:cover;z-index:25;border-radius:14px;box-shadow:0 0 0 8px #e9b949,0 0 0 20px #7a231d,0 0 0 26px #4a120f,0 24px 60px rgba(0,0,0,.6)}
+#cdim{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(60,12,10,.55),rgba(25,5,5,.9));opacity:0;transition:opacity .35s;pointer-events:none;z-index:24}
+#cinema.big #cdim{opacity:1}
+#clogo{position:absolute;right:104px;bottom:66px;z-index:26;background:rgba(255,255,255,.82);color:#6C4BD8;font-weight:900;font-size:22px;padding:5px 16px;border-radius:22px;opacity:0;transition:opacity .35s;pointer-events:none}
+#cinema.big #clogo{opacity:1}
+#cinema.big #petC{display:none}
+#cinema.big #cplay{left:622px;top:330px}
 #cplay{position:absolute;left:624px;top:233px;width:100px;height:100px;font-size:50px;z-index:26}
 /* game */
 #gvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -84,7 +90,9 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
   <!-- КІНОТЕАТР -->
   <div class="screen" id="cinema">
     <img class="bg" src="a/cinema.jpg" alt="">
+    <div id="cdim"></div>
     <video id="cvid" src="a/cinema.mp4" playsinline preload="metadata"></video>
+    <div id="clogo">🏡 Дитяче містечко</div>
     <button class="btn" id="cplay" aria-label="Дивитися">▶️</button>
     <img class="pet" id="petC" src="a/dog.png" alt="" style="height:170px;left:250px;top:560px">
     <button class="btn back" style="left:18px;top:18px" aria-label="Вийти в містечко">🏠</button>
@@ -138,7 +146,7 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
         <li><b>Звірятко.</b> На початку дитина обирає песика, котика або зайчика. Змінити можна кнопкою 🐾 у правому верхньому куті містечка.</li>
         <li><b>Прогулянка.</b> Торкніться будь-якого місця на карті або ведіть пальцем (мишкою) — звірятко побіжить туди.</li>
         <li><b>Вхід у будиночок.</b> Торкніться будиночка — звірятко добіжить до дверей і зайде. Кнопка 🏠 у лівому верхньому куті завжди повертає в містечко.</li>
-        <li><b>Кінотеатр.</b> ▶️ — дивитися й ставити на паузу; 🔍 — розгорнути на весь екран і згорнути назад.</li>
+        <li><b>Кінотеатр.</b> Торкніться екрана — відео збільшиться майже на весь екран у кінотеатральній рамці й почне грати. Ще один дотик — пауза, ▶️ — продовжити. 🔍 — згорнути назад до зали.</li>
         <li><b>Ігрова.</b> Біжить табун. Коли з'являється зебра, що посміхається, — торкніться її: угорі розквітає квіточка, а лев перечіплюється. П'ять квіточок — рівень пройдено. Програти не можна: якщо дитина не встигає, лев просто втомлюється. 🔄 — зіграти ще раз.</li>
         <li><b>Художник.</b> Унизу кольори, гумка 🧽 і товщина пензля ⚫. 💾 — зберегти малюнок (мініатюри праворуч), 🗑️ — чистий аркуш.</li>
         <li><b>Сюрпризи.</b> Дерева, ставок і клумби на карті відгукуються на дотик.</li>
@@ -217,7 +225,8 @@ requestAnimationFrame(loop);
 /* ---------- кінотеатр ---------- */
 const cv=$('#cvid'),cp=$('#cplay');
 function ctoggle(){S.tap();if(cv.paused){cv.play().catch(()=>{});}else cv.pause();}
-cp.addEventListener('click',ctoggle);cv.addEventListener('click',ctoggle);
+function ctap(){const c=$('#cinema');if(!c.classList.contains('big')){S.tap();c.classList.add('big');if(cv.paused)cv.play().catch(()=>{});}else ctoggle();}
+cp.addEventListener('click',ctap);cv.addEventListener('click',ctap);
 cv.addEventListener('play',()=>cp.style.display='none');cv.addEventListener('pause',()=>cp.style.display='flex');
 cv.addEventListener('ended',()=>{cv.currentTime=0;$('#cinema').classList.remove('big');});
 $('#cbig').addEventListener('click',()=>{S.tap();$('#cinema').classList.toggle('big');});
