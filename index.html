@@ -110,6 +110,22 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 #cwin.on{display:flex}
 #cars.shake #road{animation:shk .5s}
 @keyframes shk{20%{transform:translate(-14px,6px) rotate(-1deg)}40%{transform:translate(12px,-4px) rotate(1deg)}60%{transform:translate(-8px,3px)}80%{transform:translate(6px,-2px)}}
+/* космос */
+#space{background:radial-gradient(circle at 30% 20%,#3B2A7A,#0B0B2E 70%);touch-action:none}
+#space .tw{position:absolute;font-size:24px;animation:tw 2.4s infinite alternate;pointer-events:none}
+.pl2{position:absolute;font-size:150px;line-height:1;margin:-75px 0 0 -75px;pointer-events:none}
+.al{position:absolute;font-size:70px;line-height:1;margin:-110px 0 0 -10px;pointer-events:none;animation:bob 1.6s infinite alternate}
+@keyframes bob{to{transform:translateY(-10px) rotate(6deg)}}
+#rocket,#pirate,#sstar{position:absolute;left:0;top:0;line-height:1;pointer-events:none;will-change:transform}
+#rocket{font-size:110px;margin:-55px 0 0 -55px}
+#pirate{font-size:100px;margin:-50px 0 0 -50px;display:none}
+#pirate i{position:absolute;left:28px;top:-34px;font-size:50px;font-style:normal}
+#sstar{font-size:90px;margin:-45px 0 0 -45px;filter:drop-shadow(0 0 20px #FFE66D);transition:transform .9s}
+#sstar.carry{transition:none}
+#shud{position:absolute;right:20px;top:20px;background:rgba(255,255,255,.9);border:5px solid #FFD23F;border-radius:40px;padding:6px 18px;font-size:40px;letter-spacing:2px;pointer-events:none}
+#shud span{opacity:.25}#shud span.on{opacity:1}
+#swin{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(123,91,214,.5);z-index:20;font-size:150px}
+#swin.on{display:flex}
 /* лялькова */
 #dtray{position:absolute;left:0;right:0;bottom:0;height:128px;background:rgba(255,255,255,.9);border-top:6px solid #FF6FA8;display:flex;align-items:center;gap:12px;padding:0 18px 0 478px;overflow:hidden}
 #dnight{position:absolute;inset:0;background:linear-gradient(#0B1445,#27307A);mix-blend-mode:multiply;opacity:0;transition:opacity .8s;pointer-events:none}
@@ -259,6 +275,19 @@ img.pl.tbl{height:74px}img.ti.tbl{height:62px}img.ti.baby{height:70px}img.ti.pet
     <button class="btn" id="cagain" style="left:126px;top:18px;display:none" aria-label="Ще раз">🔄</button>
   </div>
 
+  <!-- КОСМОС -->
+  <div class="screen" id="space">
+    <div class="tw" style="left:100px;top:300px">✨</div><div class="tw" style="left:400px;top:90px;animation-delay:.6s">✨</div><div class="tw" style="left:880px;top:330px;animation-delay:1.2s">✨</div><div class="tw" style="left:1240px;top:260px;animation-delay:.3s">✨</div><div class="tw" style="left:560px;top:640px;animation-delay:1.7s">✨</div><div class="tw" style="left:1000px;top:120px;animation-delay:.9s">✨</div>
+    <div class="pl2" style="left:230px;top:520px">🪐</div><div class="al" style="left:230px;top:520px">👽</div>
+    <div class="pl2" style="left:1120px;top:560px">🌍</div><div class="al" style="left:1120px;top:560px">👾</div>
+    <div class="pl2" style="left:330px;top:190px;font-size:110px">🌕</div><div class="al" style="left:310px;top:215px">🤖</div>
+    <div id="sstar">⭐</div><div id="pirate">🛸<i>🏴‍☠️</i></div><div id="rocket">🚀</div>
+    <div id="shud"></div>
+    <div id="swin"><div>⭐🏆</div></div>
+    <button class="btn back" style="left:18px;top:18px" aria-label="Вийти в містечко">🏠</button>
+    <button class="btn" id="sagain" style="left:126px;top:18px;display:none" aria-label="Ще раз">🔄</button>
+  </div>
+
   <!-- ЛЯЛЬКОВА -->
   <div class="screen" id="dolls">
     <img class="bg" src="a/dollhouse.jpg" alt="">
@@ -328,6 +357,7 @@ img.pl.tbl{height:74px}img.ti.tbl{height:62px}img.ti.baby{height:70px}img.ti.pet
         <li><b>Казкова.</b> На полиці книжки. Торкніться книжки із зайчиком і зірочкою — казка почнеться: її читає голос, а герої рухаються під розповідь. Кнопка ⏸️ — пауза, ▶️ — далі; смужка внизу показує, скільки лишилося. Після кінця казка сама повертається на полицю. Книжки із замочком з'являться пізніше.</li>
         <li><b>Музична.</b> Вісім кольорових пластинок — ноти від низької до високої: торкайтеся й грайте. Нижче барабан, бубон і дзвіночок. Кнопка 🎵 угорі праворуч грає коротку мелодію й підсвічує пластинки — можна повторити за нею.</li>
         <li><b>Машинки.</b> Ви за кермом, дорога біжить назустріч. Ведіть пальцем або мишкою ліворуч-праворуч — машинка їде туди ж (на комп'ютері працюють і стрілки ← →). Збирайте зірочки ⭐: вісім зірочок — фініш 🏁. Якщо наїхати на перешкоду, буде смішний «БУМ!», машинка трохи пригальмує й поїде далі — програти не можна. 🔄 — ще раз.</li>
+        <li><b>Космос.</b> Ракета летить туди, куди ви торкнулися або ведете пальцем. Підлетіть до планети — її житель привітається. Угорі сяє зірочка. Час від часу прилітає піратська тарілка й краде її. Наздоженіть пірата ракетою: він злякається 😱, кине зірочку й утече, а зірочка повернеться на місце. П'ять урятованих зірочок — перемога 🏆. Програти не можна: пірат кружляє, доки його не наздоженуть. 🔄 — ще раз.</li>
         <li><b>Крамничка.</b> Усе безкоштовно. Торкніться наліпки — вона ваша (з'являється позначка ✓, унизу в кошику і в лівому нижньому куті містечка). Ще один дотик — покласти назад. Кнопка ☂️ — узяти парасольку: тоді в дощ вона з'явиться над героєм.</li>
         <li><b>Лялькова.</b> Унизу п'ять кнопок: 👧 ляльки (мама, тато, бабуся, діти, маленький пупсик), 🐶 звірята, 🛋️ меблі та іграшки, 🍎 їжа, ⭐ мої наліпки з крамнички. Кнопка 🌙 угорі вмикає ніч у будиночку, ☀️ — повертає день. Перетягніть будь-що пальцем чи мишкою в кімнату будиночка. Ляльки, звірята й меблі самі стають на підлогу кімнати; їжу, комп'ютер і наліпки можна класти будь-де — наприклад, на стіл. Поставлене можна пересувати; щоб прибрати — перетягніть назад на нижню смужку. 🗑️ — прибрати все. Будиночок запам'ятовується.</li>
         <li><b>Живе містечко.</b> Інші діти зі звірятками ходять доріжками: одні заходять у будиночки, інші йдуть за край екрана і згодом повертаються зліва, справа чи знизу. Герой теж іде до будиночка доріжками, якщо торкнутися будиночка; якщо вести пальцем — іде куди завгодно. Коли герой проходить поруч, вони підстрибують, махають 👋 і вітаються голосом (голос залежить від пристрою: якщо потрібної мови в телефоні немає, вітання буде лише написом).</li>
@@ -363,7 +393,7 @@ function beep(f1,f2,d,type,vol){try{AC=AC||new (window.AudioContext||window.webk
 const S={pop:()=>beep(520,1040,.18,'triangle'),boing:()=>beep(300,90,.5,'sawtooth',.12),tap:()=>beep(700,500,.08,'sine',.1),win:()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.25,'triangle'),i*140))},no:()=>beep(260,200,.2,'sine',.1)};
 /* ---------- екрани ---------- */
 let cur='town';
-function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;if(id!=='cinema'){$('#cvid').pause();$('#cinema').classList.remove('big');$('#cplay').style.display='flex';}if(id==='game')gameStart();else gameStop();if(typeof taleStop==='function'&&id!=='tales')taleStop();if(typeof carStart==='function'){if(id==='cars')carStart();else C.on=false;}if(typeof songStop==='function'&&id!=='music')songStop();}
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;if(id!=='cinema'){$('#cvid').pause();$('#cinema').classList.remove('big');$('#cplay').style.display='flex';}if(id==='game')gameStart();else gameStop();if(typeof taleStop==='function'&&id!=='tales')taleStop();if(typeof spStart==='function'){if(id==='space')spStart();else SP.on=false;}if(typeof carStart==='function'){if(id==='cars')carStart();else C.on=false;}if(typeof songStop==='function'&&id!=='music')songStop();}
 $$('.back').forEach(b=>b.addEventListener('click',()=>{S.tap();show('town');}));
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>{$('#'+b.dataset.close).classList.remove('on');$('#town').classList.remove('pin');}));
 /* ---------- містечко ---------- */
@@ -382,7 +412,7 @@ const HOUSES=[
  {id:'dolls',r:[340,480,535,695],door:[440,694],lab:[440,466],open:1},
  {id:'par',r:[575,480,830,725],door:[672,704],lab:[672,468],open:1},
  {id:'cars',r:[850,505,1040,705],door:[905,712],lab:[945,490],open:1},
- {id:'space',r:[1070,500,1300,705],door:[1128,710],lab:[1185,484]}];
+ {id:'space',r:[1070,500,1300,705],door:[1128,710],lab:[1185,484],open:1}];
 const SURPRISE=[[255,45,'🍎'],[560,320,'🐦'],[850,310,'🍎'],[320,560,'🦋'],[540,560,'🍎'],[830,545,'🐦'],[1045,45,'🍎'],[150,655,'🐸'],[230,640,'🌼'],[15,360,'🍎']];
 const I={
  uk:{cinema:'Кінотеатр',game:'Ігрова',tales:'Казкова',music:'Музична',learn:'Навчальна',art:'Художник',build:'Конструктор',kind:'Виховання',zoo:'Зоопарк',shop:'Крамничка',park:'Прогулянки',par:'Для батьків',dolls:'Лялькова',cars:'Машинки',space:'Космос',soon:'скоро',soonB:'Скоро відчинимо 🔒',who:'Хто ти?',pet:'Хто піде з тобою?',win:'Рівень пройдено!',hi:'Привіт!',sp:'uk-UA'},
@@ -591,6 +621,32 @@ function csteer(e){const p=pos(e);C.tx=Math.max(-1,Math.min(1,(p.x-672)/470));}
 rc.addEventListener('pointerdown',e=>{e.preventDefault();csteer(e);});rc.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons||e.pressure>0)csteer(e);});
 addEventListener('keydown',e=>{if(cur!=='cars')return;if(e.key==='ArrowLeft')C.tx=Math.max(-1,C.tx-.82);if(e.key==='ArrowRight')C.tx=Math.min(1,C.tx+.82);});
 $('#cagain').addEventListener('click',()=>{S.tap();carStart();});
+/* ---------- космос ---------- */
+const HOME=[700,150],ALIENS=[[230,520,0],[1120,560,0],[330,190,0]];
+const SP={on:false,x:672,y:560,tx:672,ty:560,ang:-45,n:0,need:5,won:false,last:0,p:{st:'wait',t:4,x:0,y:0,vx:0,vy:0,turn:0},sx:HOME[0],sy:HOME[1]};
+function shud(){$('#shud').innerHTML=Array.from({length:SP.need},(_,i)=>`<span class="${i<SP.n?'on':''}">⭐</span>`).join('');}
+function sbub(x,y,txt){const b=document.createElement('div');b.className='bubble';b.textContent=txt;b.style.left=x+'px';b.style.top=y+'px';$('#space').appendChild(b);setTimeout(()=>b.remove(),1500);}
+function starHome(){const st=$('#sstar');st.classList.remove('carry');SP.sx=HOME[0];SP.sy=HOME[1];st.style.transform=`translate(${SP.sx}px,${SP.sy}px)`;}
+function spStart(){SP.on=true;SP.x=SP.tx=672;SP.y=SP.ty=560;SP.n=0;SP.won=false;SP.p.st='wait';SP.p.t=3.5;$('#pirate').style.display='none';$('#swin').classList.remove('on');$('#sagain').style.display='none';shud();starHome();SP.last=performance.now();requestAnimationFrame(spLoop);}
+function spLoop(now){if(!SP.on||cur!=='space')return;const dt=Math.min(.05,(now-SP.last)/1000);SP.last=now;const p=SP.p;
+ // ракета летить за пальцем
+ let dx=SP.tx-SP.x,dy=SP.ty-SP.y,d=Math.hypot(dx,dy);if(d>4){const st=Math.min(d,430*dt);SP.x+=dx/d*st;SP.y+=dy/d*st;SP.ang=Math.atan2(dy,dx)*180/Math.PI+45;}
+ $('#rocket').style.transform=`translate(${SP.x}px,${SP.y}px) rotate(${SP.ang}deg)`;
+ // жителі планет вітаються
+ ALIENS.forEach(a=>{a[2]-=dt;if(a[2]<=0&&Math.hypot(a[0]-SP.x,a[1]-SP.y)<150){a[2]=8;sbub(a[0]+30,a[1]-120,'👋 '+T('hi'));S.pop();say(T('hi'));}});
+ // пірат
+ if(!SP.won){
+  if(p.st==='wait'){p.t-=dt;if(p.t<=0){p.st='in';const left=Math.random()<.5;p.x=left?-90:1434;p.y=120+Math.random()*200;$('#pirate').style.display='block';}}
+  else if(p.st==='in'){const ax=HOME[0]-p.x,ay=HOME[1]-p.y,ad=Math.hypot(ax,ay);if(ad<12){p.st='carry';$('#sstar').classList.add('carry');const a=Math.random()*6.28;p.vx=Math.cos(a)*150;p.vy=Math.sin(a)*150;p.turn=2;S.no();}else{p.x+=ax/ad*240*dt;p.y+=ay/ad*240*dt;}}
+  else if(p.st==='carry'){p.turn-=dt;if(p.turn<=0){p.turn=1.5+Math.random()*2;const a=Math.random()*6.28;p.vx=Math.cos(a)*150;p.vy=Math.sin(a)*150;}p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<110||p.x>1234)p.vx*=-1;if(p.y<110||p.y>640)p.vy*=-1;p.x=Math.max(110,Math.min(1234,p.x));p.y=Math.max(110,Math.min(640,p.y));SP.sx=p.x;SP.sy=p.y+62;$('#sstar').style.transform=`translate(${SP.sx}px,${SP.sy}px)`;}
+  else if(p.st==='flee'){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<-140||p.x>1480||p.y<-140){p.st='wait';p.t=3+Math.random()*2;$('#pirate').style.display='none';}}
+  if((p.st==='carry'||p.st==='in')&&Math.hypot(p.x-SP.x,p.y-SP.y)<125){const had=p.st==='carry';p.st='flee';const fx=p.x-SP.x,fy=p.y-SP.y-40,fd=Math.hypot(fx,fy)||1;p.vx=fx/fd*760;p.vy=fy/fd*760;if(Math.abs(p.vx)<300)p.vx=p.x<672?-700:700;sbub(p.x,p.y-60,'😱');S.boing();starHome();if(had){SP.n++;S.pop();shud();if(SP.n>=SP.need){SP.won=true;setTimeout(()=>{S.win();$('#swin').classList.add('on');$('#sagain').style.display='flex';$('#pirate').style.display='none';},900);}}}
+  $('#pirate').style.transform=`translate(${p.x}px,${p.y}px)`;}
+ requestAnimationFrame(spLoop);}
+function sgo(e){const q=pos(e);SP.tx=Math.max(40,Math.min(1304,q.x));SP.ty=Math.max(40,Math.min(716,q.y));}
+$('#space').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();sgo(e);});
+$('#space').addEventListener('pointermove',e=>{if(e.target.closest('button'))return;if(e.buttons||e.pointerType==='touch')sgo(e);});
+$('#sagain').addEventListener('click',()=>{S.tap();spStart();});
 /* ---------- батьки ---------- */
 const LN=[['uk','Українська'],['en','English'],['pl','Polski'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['ja','日本語'],['zh','中文']];
 $$('.langs').forEach(d=>d.innerHTML=LN.map(([c,n])=>`<button data-lang="${c}">${n}</button>`).join(''));
@@ -600,7 +656,7 @@ function hstop(){clearInterval(ht);ht=null;hold.querySelector('i').style.width='
 hold.addEventListener('pointerdown',()=>{hs=Date.now();ht=setInterval(()=>{const p=(Date.now()-hs)/3000;hold.querySelector('i').style.width=Math.min(100,p*100)+'%';if(p>=1){hstop();$('#gate').classList.remove('on');$('#par').classList.add('on');}},50);});
 ['pointerup','pointerleave','pointercancel'].forEach(n=>hold.addEventListener(n,hstop));
 document.addEventListener('contextmenu',e=>e.preventDefault());
-window.__T={P,Q,G,NP,C,get tscene(){return tscene},get own(){return own},get hasUmb(){return hasUmb},get placed(){return placed},EX,bird,NODES,ADJ,route,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
+window.__T={P,Q,G,NP,SP,C,get tscene(){return tscene},get own(){return own},get hasUmb(){return hasUmb},get placed(){return placed},EX,bird,NODES,ADJ,route,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
 </script>
 </body>
 </html>
