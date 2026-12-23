@@ -95,13 +95,16 @@ html,body{margin:0;height:100%;background:#1d2b1f;overflow:hidden;font-family:"N
 #tales .tree{position:absolute;font-size:300px;line-height:1;bottom:170px;filter:brightness(.6)}
 #tales .stump{position:absolute;left:575px;top:545px;font-size:110px}
 .ac{position:absolute;left:0;top:0;font-size:120px;line-height:1;margin:-60px 0 0 -60px;transition:transform 2.2s ease-in-out,opacity 1s;will-change:transform;pointer-events:none}
-img.ac{height:150px;margin:-75px 0 0 -60px}#aHed{height:115px;margin:-58px 0 0 -50px}#aOwl{height:160px;margin:-80px 0 0 -85px}img#aStar{height:120px;margin:-60px 0 0 -54px}
-#aStar{filter:drop-shadow(0 0 18px #FFE66D)}
-#aStar.glow{animation:glow 1.2s infinite alternate}
+.ac[data-id=star]{filter:drop-shadow(0 0 18px #FFE66D)}
+.ac.glow{animation:glow 1.2s infinite alternate}
 @keyframes glow{from{filter:drop-shadow(0 0 14px #FFE66D)}to{filter:drop-shadow(0 0 50px #fff)}}
-#aTear{font-size:50px;margin:-25px}
+.ac.hop{animation:khop 1.3s ease-in-out 4}@keyframes khop{40%{translate:0 -230px}}
+.ac.shiver{animation:kshiv .14s infinite alternate}@keyframes kshiv{to{translate:7px 0}}
+.ac.purr{animation:kpurr .5s infinite alternate}@keyframes kpurr{to{rotate:5deg}}
+.ac.fly{animation:kfly .9s ease-in-out infinite alternate}@keyframes kfly{to{translate:0 -26px}}
 #tshelf{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;gap:50px;z-index:30}
-#tshelf button{width:250px;height:310px;border-radius:22px 34px 34px 22px;border:8px solid #fff;border-left:26px solid #B5651D;background:linear-gradient(#FFE9A8,#FFB86B);font-size:84px;cursor:pointer;box-shadow:0 14px 26px rgba(0,0,0,.5);padding:0;font-family:inherit}
+#tshelf{flex-wrap:wrap;top:150px!important;gap:30px!important;padding:0 80px}
+#tshelf button{width:200px;height:250px;border-radius:22px 34px 34px 22px;border:8px solid #fff;border-left:26px solid #B5651D;background:linear-gradient(#FFE9A8,#FFB86B);font-size:84px;cursor:pointer;box-shadow:0 14px 26px rgba(0,0,0,.5);padding:0;font-family:inherit}
 #tshelf button.lock{filter:grayscale(.6);opacity:.8}
 #tales.play #tshelf{display:none}
 #tales:not(.play) .ac{opacity:0!important}
@@ -385,9 +388,9 @@ img.pl.tbl{height:74px}img.ti.tbl{height:62px}img.ti.baby{height:70px}img.ti.pet
 
   <!-- КАЗКОВА -->
   <div class="screen" id="tales">
-    <img class="bg" src="a/forest.jpg" alt="">
-    <img class="ac" id="aStar" src="a/t_star.png" alt=""><div class="ac" id="aTear">💧</div><img class="ac" id="aOwl" src="a/t_owl.png" alt=""><img class="ac" id="aHed" src="a/t_hed.png" alt=""><img class="ac" id="aRab" src="a/t_rab.png" alt=""><img class="ac" id="aSq" src="a/t_sq.png" alt="">
-    <div id="tshelf"><button data-t="1" aria-label="Казка 1" style="background:#FFE9A8 url(a/t_rab.png) center/auto 70% no-repeat"></button><button class="lock" aria-label="Скоро">🐻🍯<br>🔒</button><button class="lock" aria-label="Скоро">🐭🧀<br>🔒</button></div>
+    <img class="bg" id="tbg" src="a/forest.jpg" alt="">
+    <div id="tact"></div>
+    <div id="tshelf"></div>
     <audio id="taud" src="a/tale1.mp3" preload="metadata"></audio>
     <div id="tbar"><i></i></div>
     <button class="btn back" style="left:18px;top:18px" aria-label="Вийти в містечко">🏠</button>
@@ -558,7 +561,7 @@ img.pl.tbl{height:74px}img.ti.tbl{height:62px}img.ti.baby{height:70px}img.ti.pet
         <li><b>Кінотеатр.</b> Торкніться екрана — відео збільшиться майже на весь екран у кінотеатральній рамці й почне грати. Ще один дотик — пауза, ▶️ — продовжити. 🔍 — згорнути назад до зали. Унизу — полиця: картинки з цифрами 1 і 2 — це серії, торкніться потрібної, і вона одразу піде на великому екрані. Картинки із замочком — інші мультики й пісні, які з'являться пізніше.</li>
         <li><b>Ігрова — десять ігор.</b> Після входу — меню з десяти картинок; кнопка 🎲 угорі повертає до нього. У кожній грі вгорі праворуч зірочки: скільки вже зроблено і скільки треба; заповнили всі — кубок 🏆. Програти не можна в жодній, а кожна зірочка йде в скарбничку для крамнички. 🦓 Зебра:  Біжить табун. Коли з'являється зебра, що посміхається, — торкніться її: угорі розквітає квіточка, а лев перечіплюється. П'ять квіточок — рівень пройдено. На комп'ютері замість стрілки мишки в грі видно яскравий червоний кружечок — ним і наводьте. Кружечок із зеброю невеликий і зникає через 2 секунди — треба встигнути. Програти не можна: якщо дитина не встигає, лев просто втомлюється. 🔄 — зіграти ще раз. 🎈 Кульки: лускайте кульки, що летять угору. 🃏 Пари: відкривайте по дві картки й шукайте однакових звірят. 🐹 Хом'ячок: він визирає з нірок — торкніться, поки не сховався. 🍎 Яблука: ведіть кошик пальцем і ловіть фрукти, що падають. 🧐 Зайвий: із чотирьох картинок одна інша — знайдіть її. 🎨 Колір: угорі колір — торкніться всіх кружечків такого кольору. 👤 Тінь: угорі чорна тінь — чия вона? 🚦 Вогники: вогники блимають по черзі — повторіть у тому самому порядку (помилилися — покажуть ще раз). 🔢 По порядку: торкайтеся чисел від 1 до 5.</li>
         <li><b>Художник.</b> Унизу кольори, гумка 🧽 і товщина пензля ⚫. 💾 — зберегти малюнок (мініатюри праворуч), 🗑️ — чистий аркуш. Кнопка 🖼️ ліворуч відкриває десять розмальовок: будиночок, квітка, рибка, машинка, метелик, котик, яблуня, ракета, кораблик, ведмедик. Виберіть картинку, потім колір унизу і торкайтеся ділянок — кожна заливається цим кольором (🧽 робить ділянку знову білою, 🗑️ очищає всю картинку). Розфарбоване запам'ятовується окремо для кожної картинки. Кнопка ✏️ у тому самому меню повертає чистий аркуш для вільного малювання.</li>
-        <li><b>Казкова.</b> На полиці книжки. Торкніться книжки із зайчиком і зірочкою — казка почнеться: її читає голос, а герої рухаються під розповідь. Кнопка ⏸️ — пауза, ▶️ — далі; смужка внизу показує, скільки лишилося. Після кінця казка сама повертається на полицю. Книжки із замочком з'являться пізніше.</li>
+        <li><b>Казкова.</b> На полиці книжки. Зараз там «Зайчик і зірочка», «Їжачок і темрява», «Кошеня, яке хотіло літати»; нові казки з'являтимуться поруч. Торкніться книжки — казка почнеться: її читає голос, а герої рухаються під розповідь. Кнопка ⏸️ — пауза, ▶️ — далі; смужка внизу показує, скільки лишилося. Після кінця казка сама повертається на полицю. Книжки із замочком з'являться пізніше.</li>
         <li><b>Музична.</b> Вісім кольорових пластинок — ноти від низької до високої: торкайтеся й грайте. Угорі нотний стан: кожна зіграна нота з'являється на ньому на своєму місці й у кольорі своєї пластинки (коли рядок заповниться, він починається знову). Ліворуч шість квадратних кнопок зі стилями — джаз 🎷, поп 🎤, рок 🎸, народний 🪗, латино 💃, вальс 🌙: торкніться, і заграє барабанний ритм у цьому стилі; ще раз торкніться тієї самої кнопки — ритм вимкнеться, іншої — зміниться. Під ритм можна грати мелодію на пластинках. Праворуч чотири кнопки тембру — піаніно 🎹, скрипка 🎻, сопілка 🪈, робот 🤖: торкніться, і ті самі ноти зазвучать інакше. Нижче барабан, бубон і дзвіночок. Кнопка 🎵 угорі праворуч грає коротку мелодію й підсвічує пластинки — можна повторити за нею.</li>
         <li><b>Велосипед.</b> У «Машинках» угорі кнопка 🚲: торкніться — і замість машинки ви їдете велосипедом вузькою стежкою, що в'ється то лісом, то полем. На стежці трапляються ялинки, пеньки й камінці — їх треба об'їжджати, ведучи пальцем ліворуч-праворуч; зірочки ⭐ збираємо так само, вісім зірочок — фініш. Зачепили дерево чи пеньок — смішний «БУМ!», велосипед пригальмує й поїде далі. Їде він повільніше за машинку. Кнопка 🚗 повертає машинку.</li>
         <li><b>Машинки.</b> Ви за кермом, дорога біжить назустріч. Дорога на п'ять смуг, вона то пряма, то плавно повертає ліворуч чи праворуч. Спершу машинка їде повільно, через 10, 20 і 30 секунд розганяється — щоб дитина встигла звикнути. Повільніші машинки ви обганяєте, швидші обганяють вас. Обабіч дороги — то поле з квітами, то містечко з будиночками, крамничками й людьми, то лісок. Ведіть пальцем або мишкою ліворуч-праворуч — машинка їде туди ж (на комп'ютері працюють і стрілки ← →). Збирайте зірочки ⭐: вісім зірочок — фініш 🏁. Якщо наїхати на перешкоду або зачепити іншу машинку, буде смішний «БУМ!», машинка трохи пригальмує й поїде далі — програти не можна. 🔄 — ще раз.</li>
@@ -838,21 +841,36 @@ dsc.addEventListener('pointermove',e=>{if(!dragEl)return;const p=pos(e);dragEl.s
 function dend(e){if(!dragEl)return;const p=pos(e);if(p.y>628){dragEl.remove();S.no();}else{const k=dragEl.dataset.k;if(DITEMS.d.includes(k)||DITEMS.a.includes(k)||(DITEMS.t.includes(k)&&k!=='f_pc')){dragEl.style.transition='top .18s';dragEl.style.top=(parseFloat(dragEl.style.top)<470?418:614)+'px';}S.pop();}dragEl=null;dsave();}
 dsc.addEventListener('pointerup',dend);dsc.addEventListener('pointercancel',dend);
 /* ---------- казкова ---------- */
-const TA=$('#taud'),TCUT=[14.5,27.6,38.5,52.5];let tscene=-1;
-// [x,y,scale,opacity] для кожного актора в кожній сцені
-const TPOS=[
- {aStar:[930,130,.8,1],aTear:[930,130,1,0],aRab:[540,430,1,1],aSq:[-150,640,1,1],aHed:[1500,660,1,1],aOwl:[700,-150,1,1]},
- {aStar:[860,640,1,1],aTear:[915,668,1,1],aRab:[720,620,1,1],aSq:[-150,640,1,1],aHed:[1500,660,1,1],aOwl:[700,-150,1,1]},
- {aStar:[860,640,1,1],aTear:[915,668,1,0],aRab:[720,620,1,1],aSq:[430,640,1,1],aHed:[1070,660,1,1],aOwl:[800,360,1,1]},
- {aStar:[1110,80,.8,1],aTear:[915,668,1,0],aRab:[960,545,1,1],aSq:[960,415,1,1],aHed:[960,665,1,1],aOwl:[1040,150,1,1]},
- {aStar:[930,130,1.6,1],aTear:[930,130,1,0],aRab:[540,430,1,1],aSq:[400,640,1,1],aHed:[760,665,1,1],aOwl:[1150,360,1,1]}];
-function tsceneSet(i,fast){if(i===tscene)return;tscene=i;const p=TPOS[i];for(const k in p){const el=$('#'+k),v=p[k];el.style.transitionDuration=fast?'0s':(i===3&&(k==='aStar'||k==='aOwl')?'9s,1s':'2.2s,1s');el.style.transform=`translate(${v[0]}px,${v[1]}px) scale(${v[2]})`;el.style.opacity=v[3];}$('#aStar').classList.toggle('glow',i===4);}
+const TA=$('#taud');let tscene=-1,TK=0;
+const FOREST={star:['t_star',120],tear:['💧',50],owl:['t_owl',160],hed:['t_hed',115],rab:['t_rab',150],sq:['t_sq',150]};
+// pos: [x,y,scale,opacity] для кожного героя в кожній сцені; cuts — секунди, коли міняється сцена
+const TALES=[
+ {au:'tale1',bg:'forest',cover:'t_rab',cuts:[14.5,27.6,38.5,52.5],act:FOREST,slow:{3:['star','owl']},anim:{4:{star:'glow'}},pos:[
+  {star:[930,130,.8,1],tear:[930,130,1,0],rab:[540,430,1,1],sq:[-150,640,1,1],hed:[1500,660,1,1],owl:[700,-150,1,1]},
+  {star:[860,640,1,1],tear:[915,668,1,1],rab:[720,620,1,1],sq:[-150,640,1,1],hed:[1500,660,1,1],owl:[700,-150,1,1]},
+  {star:[860,640,1,1],tear:[915,668,1,0],rab:[720,620,1,1],sq:[430,640,1,1],hed:[1070,660,1,1],owl:[800,360,1,1]},
+  {star:[1110,80,.8,1],tear:[915,668,1,0],rab:[960,545,1,1],sq:[960,415,1,1],hed:[960,665,1,1],owl:[1040,150,1,1]},
+  {star:[930,130,1.6,1],tear:[930,130,1,0],rab:[540,430,1,1],sq:[400,640,1,1],hed:[760,665,1,1],owl:[1150,360,1,1]}]},
+ {au:'tale2',bg:'forest',cover:'t_hed',cuts:[15.5,27.5,38.4,51.1],act:FOREST,slow:{3:['star','sq','hed','rab']},anim:{0:{hed:'shiver'},1:{hed:'shiver'},3:{star:'glow'},4:{star:'glow'}},pos:[
+  {star:[930,130,.6,1],tear:[0,0,1,0],hed:[650,655,1,1],sq:[1500,640,1,1],rab:[-150,630,1,1],owl:[700,-150,1,1]},
+  {star:[930,130,.6,1],tear:[0,0,1,0],hed:[650,655,1,1],sq:[1090,640,1,1],rab:[-150,630,1,1],owl:[700,-150,1,1]},
+  {star:[930,130,.6,1],tear:[0,0,1,0],hed:[935,658,1,1],sq:[1090,640,1,1],rab:[790,630,1,1],owl:[700,-150,1,1]},
+  {star:[620,330,1.2,1],tear:[0,0,1,0],hed:[540,658,1,1],sq:[330,630,1,1],rab:[430,640,1,1],owl:[820,300,1,1]},
+  {star:[930,130,1.5,1],tear:[0,0,1,0],hed:[560,658,1,1],sq:[215,330,1,1],rab:[430,640,1,1],owl:[1150,360,1,1]}]},
+ {au:'tale3',bg:'meadow',cover:'k_kit',cuts:[15.9,24.4,35.6,45.5],act:{bal:['k_bal',240],spar:['k_spar',95],but:['k_but',95],kit:['k_kit',160]},slow:{3:['bal','kit'],4:['bal']},anim:{0:{spar:'fly'},1:{kit:'hop',spar:'fly'},2:{but:'fly'},3:{but:'fly'},4:{kit:'purr',but:'fly'}},pos:[
+  {kit:[640,610,1,1],spar:[930,210,1,1],but:[1500,300,1,1],bal:[1600,200,1,1]},
+  {kit:[640,610,1,1],spar:[1010,170,1,1],but:[1500,300,1,1],bal:[1600,200,1,1]},
+  {kit:[640,610,1,1],spar:[830,590,1,1],but:[480,440,1,1],bal:[1600,200,1,1]},
+  {kit:[650,470,1,1],spar:[830,590,1,1],but:[480,440,1,1],bal:[668,300,1,1]},
+  {kit:[640,610,1,1],spar:[830,590,1,1],but:[520,470,1,1],bal:[980,-260,1,1]}]}];
+$('#tshelf').innerHTML=TALES.map((t,k)=>`<button data-t="${k+1}" aria-label="Казка ${k+1}" style="background:#FFE9A8 url(a/${t.cover}.png) center/auto 62% no-repeat"></button>`).join('')+'<button class="lock" aria-label="Скоро">📚<br>🔒</button>';
+function tsceneSet(i,fast){if(i===tscene)return;tscene=i;const T=TALES[TK],p=T.pos[i];for(const k in p){const el=$('#tact [data-id="'+k+'"]'),v=p[k];if(!el)continue;el.style.transitionDuration=fast?'0s':((T.slow&&T.slow[i]||[]).includes(k)?'8s,1s':'2.2s,1s');el.style.transform=`translate(${v[0]}px,${v[1]}px) scale(${v[2]})`;el.style.opacity=v[3];el.classList.remove('glow','hop','shiver','purr','fly');const a=T.anim&&T.anim[i]&&T.anim[i][k];if(a)el.classList.add(a);}}
 function taleStop(){TA.pause();$('#tales').classList.remove('play');tscene=-1;}
-function taleStart(){$('#tales').classList.add('play');tsceneSet(0,true);TA.currentTime=0;TA.play().catch(()=>{});$('#tpp').textContent='⏸️';}
-TA.addEventListener('timeupdate',()=>{if(!$('#tales').classList.contains('play'))return;const t=TA.currentTime;let i=0;while(i<TCUT.length&&t>=TCUT[i])i++;tsceneSet(i);$('#tbar i').style.width=(100*t/(TA.duration||65))+'%';});
+function taleStart(k){TK=k;const T=TALES[k];$('#tbg').src='a/'+T.bg+'.jpg';$('#tact').innerHTML=Object.entries(T.act).map(([id,v])=>/^[a-z_]+$/.test(v[0])?`<img class="ac" data-id="${id}" src="a/${v[0]}.png" alt="" style="height:${v[1]}px;margin:${-v[1]/2}px 0 0 ${-v[1]*.42}px">`:`<div class="ac" data-id="${id}" style="font-size:${v[1]}px;margin:${-v[1]/2}px">${v[0]}</div>`).join('');if(!TA.src.endsWith(T.au+'.mp3')){TA.src='a/'+T.au+'.mp3';TA.load();}$('#tales').classList.add('play');tscene=-1;tsceneSet(0,true);try{TA.currentTime=0}catch(e){}TA.play().catch(()=>{});$('#tpp').textContent='⏸️';}
+TA.addEventListener('timeupdate',()=>{if(!$('#tales').classList.contains('play'))return;const t=TA.currentTime,c=TALES[TK].cuts;let i=0;while(i<c.length&&t>=c[i])i++;tsceneSet(i);$('#tbar i').style.width=(100*t/(TA.duration||65))+'%';});
 TA.addEventListener('ended',()=>{later2(()=>{if(cur==='tales')taleStop();},3500);});
 function later2(f,ms){setTimeout(f,ms);}
-$('#tshelf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!b.dataset.t){S.no();return;}S.tap();taleStart();});
+$('#tshelf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!b.dataset.t){S.no();return;}S.tap();taleStart(+b.dataset.t-1);});
 $('#tpp').addEventListener('click',()=>{if(TA.paused){TA.play().catch(()=>{});$('#tpp').textContent='⏸️';}else{TA.pause();$('#tpp').textContent='▶️';}});
 /* ---------- музична ---------- */
 const NOTES=[262,294,330,349,392,440,494,523],NCOL=['#E5484D','#F5803E','#F2C230','#46A758','#2EB8A6','#3E8BFF','#7B5BD6','#E85BB5'];let songT=[];
@@ -1067,7 +1085,7 @@ function hstop(){clearInterval(ht);ht=null;hold.querySelector('i').style.width='
 hold.addEventListener('pointerdown',()=>{hs=Date.now();ht=setInterval(()=>{const p=(Date.now()-hs)/3000;hold.querySelector('i').style.width=Math.min(100,p*100)+'%';if(p>=1){hstop();$('#gate').classList.remove('on');$('#par').classList.add('on');}},50);});
 ['pointerup','pointerleave','pointercancel'].forEach(n=>hold.addEventListener(n,hstop));
 document.addEventListener('contextmenu',e=>e.preventDefault());
-window.__T={P,Q,G,NP,GX,get colFill(){return colFill},get zset(){return zset},E,shopDraw,LP,L,K,PK,get PIT(){return PIT},WALKS,get zfed(){return zfed},get blocks(){return blocks},curveAt,LANES,SP,C,get tscene(){return tscene},get own(){return own},get hasUmb(){return hasUmb},get placed(){return placed},EX,bird,NODES,ADJ,route,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
+window.__T={P,Q,G,NP,get TK(){return TK},TALES,GX,get colFill(){return colFill},get zset(){return zset},E,shopDraw,LP,L,K,PK,get PIT(){return PIT},WALKS,get zfed(){return zfed},get blocks(){return blocks},curveAt,LANES,SP,C,get tscene(){return tscene},get own(){return own},get hasUmb(){return hasUmb},get placed(){return placed},EX,bird,NODES,ADJ,route,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
 </script>
 </body>
 </html>
