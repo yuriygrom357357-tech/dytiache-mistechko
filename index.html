@@ -546,6 +546,9 @@ img.pl.tbl{height:74px}img.ti.tbl{height:62px}img.ti.baby{height:70px}img.ti.pet
       <div class="langs"></div>
       <p class="t-ka" style="font-size:19px;color:#666;margin:2px 0">სულ ათი ენაა, მათ შორის ქართული. ენის არჩევა პირველივე ეკრანზეც შეიძლება — „ვინ ხარ?“ (იხსნება ღილაკით 🧒). იცვლება სახლების სახელები და ბავშვისთვის განკუთვნილი წარწერები. ეს ინსტრუქცია უკრაინულად და ქართულად არის; ზღაპრებისა და მულტფილმების ხმა ჯერ უკრაინულია.</p>
       <p class="t-uk" style="font-size:19px;color:#666;margin:2px 0">Мов десять, серед них грузинська. Мову можна вибрати й одразу на першому екрані «Хто ти?» (він відкривається кнопкою 🧒). Змінює назви будиночків і написи для дитини. Ця інструкція є українською і грузинською (вмикається разом із грузинською мовою); голос казок і мультиків поки українською.</p>
+      <h3><span class="t-uk">Музика</span><span class="t-ka">მუსიკა</span></h3>
+      <p style="margin:4px 0"><button id="musb" style="font:inherit;font-weight:900;font-size:24px;padding:12px 26px;border-radius:26px;border:4px solid #6C4BD8;background:#F1ECFF;color:#2B2D42;cursor:pointer">🎵 Музика в містечку: увімкнено</button></p>
+      <p style="font-size:19px;color:#666;margin:2px 0"><span class="t-uk">У містечку (головному меню) тихо грає легка музика по колу. У будиночках вона замовкає, щоб не заважати грі. Цією кнопкою її можна вимкнути й увімкнути знову — вибір запам'ятовується.</span><span class="t-ka">ქალაქში (მთავარ მენიუში) ჩუმად უკრავს მსუბუქი მუსიკა წრეზე. სახლებში ის ჩუმდება, რომ თამაშს ხელი არ შეუშალოს. ამ ღილაკით შეგიძლიათ გამორთოთ და ისევ ჩართოთ — არჩევანი ინახება.</span></p>
       <h3><span class="t-uk">Ярлик на робочому столі</span><span class="t-ka">მალსახმობი სამუშაო მაგიდაზე</span></h3>
       <p style="margin:4px 0"><img src="a/icon192.png" alt="" style="width:64px;height:64px;border-radius:14px;vertical-align:middle;margin-right:12px"><button id="inst" style="font:inherit;font-weight:900;font-size:24px;padding:12px 26px;border-radius:26px;border:4px solid #6C4BD8;background:#F1ECFF;color:#2B2D42;cursor:pointer;vertical-align:middle">📲 <span class="t-uk">Додати ярлик «Містечко»</span><span class="t-ka">მალსახმობის დამატება</span></button> <span id="instok" style="font-weight:900;color:#35A853"></span></p>
       <div id="insthelp" style="display:none;background:#FFF7EA;border:3px solid #FFD9A8;border-radius:18px;padding:10px 18px;margin:8px 0">
@@ -646,7 +649,7 @@ function beep(f1,f2,d,type,vol){try{AC=AC||new (window.AudioContext||window.webk
 const S={pop:()=>beep(520,1040,.18,'triangle'),boing:()=>beep(300,90,.5,'sawtooth',.12),tap:()=>beep(700,500,.08,'sine',.1),win:()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.25,'triangle'),i*140))},no:()=>beep(260,200,.2,'sine',.1)};
 /* ---------- екрани ---------- */
 let cur='town';
-function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;if(id!=='cinema'){$('#cvid').pause();$('#cinema').classList.remove('big');$('#cplay').style.display='flex';}if(id==='game')gmenuShow();else{gameStop();if(typeof gxClear==='function')gxClear();}if(typeof taleStop==='function'&&id!=='tales')taleStop();if(typeof parkStart==='function'){if(id==='park')parkStart();else PK.on=false;}if(typeof spStart==='function'){if(id==='space')spStart();else SP.on=false;}if(typeof carStart==='function'){if(id==='cars')carStart();else{C.on=false;rideStop();}}if(typeof songStop==='function'&&id!=='music')songStop();}
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;if(typeof musSync==='function')musSync();if(id!=='cinema'){$('#cvid').pause();$('#cinema').classList.remove('big');$('#cplay').style.display='flex';}if(id==='game')gmenuShow();else{gameStop();if(typeof gxClear==='function')gxClear();}if(typeof taleStop==='function'&&id!=='tales')taleStop();if(typeof parkStart==='function'){if(id==='park')parkStart();else PK.on=false;}if(typeof spStart==='function'){if(id==='space')spStart();else SP.on=false;}if(typeof carStart==='function'){if(id==='cars')carStart();else{C.on=false;rideStop();}}if(typeof songStop==='function'&&id!=='music')songStop();}
 $$('.back').forEach(b=>b.addEventListener('click',()=>{S.tap();show('town');}));
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>{$('#'+b.dataset.close).classList.remove('on');$('#town').classList.remove('pin');}));
 /* ---------- містечко ---------- */
@@ -693,7 +696,7 @@ function route(fx,fy,to){let st=0,bd=1e9;NODES.forEach((n,i)=>{const d=Math.hypo
  const p=[];for(let v=to;v>=0;v=prev[v])p.unshift({x:NODES[v].x,y:NODES[v].y});return p;}
 let lang=store('lang')||'uk';if(!I[lang])lang='uk';const T=k=>I[lang][k];
 function applyLang(){$('#labels').innerHTML='';HOUSES.forEach(h=>{const d=document.createElement('div');d.className='label'+(h.open?'':' soon');d.textContent=h.open?T(h.id):T(h.id)+' · '+T('soon');d.style.left=h.lab[0]+'px';d.style.top=h.lab[1]+'px';$('#labels').appendChild(d);});
- $('#st1 h1').textContent=T('who');$('#st2 h1').textContent=T('pet');$('#win .t').textContent=T('win');$$('.langs button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===lang));document.documentElement.lang=lang;$('#cbum').textContent=(BUM[lang]||BUM.uk)+' 😄';instTxt();}
+ $('#st1 h1').textContent=T('who');$('#st2 h1').textContent=T('pet');$('#win .t').textContent=T('win');$$('.langs button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===lang));document.documentElement.lang=lang;if(typeof musBtn==='function')musBtn();$('#cbum').textContent=(BUM[lang]||BUM.uk)+' 😄';instTxt();}
 function say(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang=T('sp');u.pitch=1.6;u.rate=1.05;u.volume=.9;speechSynthesis.speak(u);}catch(e){}}
 /* крамничка й наліпки */
 const STK=['⭐','🌈','❤️','🚀','🦄','🐱','🐶','🌸','🍓','🎈','🦋','🍭'];
@@ -964,6 +967,18 @@ $('#msong').addEventListener('click',()=>{songT.forEach(clearTimeout);songT=[];s
 const C={on:false,x:0,tx:0,n:0,need:8,objs:[],dist:0,slow:0,last:0,spawn:0,tspawn:0,won:false,c:0,bg:0,t:0,sd:0,v:3.2},rc=$('#road'),rx=rc.getContext('2d');
 const HOR=300,CAMH=330,RW=520,LANES=[-.8,-.4,0,.4,.8],OBST=['🚧','🪨','🦆'],CCOL=['#3E8BFF','#F2C230','#46A758','#E85BB5','#F5803E','#7B5BD6','#fff'];
 function chud(){$('#chud').innerHTML=Array.from({length:C.need},(_,i)=>`<span class="${i<C.n?'on':''}">⭐</span>`).join('');}
+/* тиха музика головного меню (містечка): грає по колу лише в містечку, вимикається в будинку для батьків */
+var MUS={on:store('mus')!=='0',buf:null,src:null,g:null,load:0,VOL:.55,ok:false};
+function musBtn(){if(!MUS)return;const b=$('#musb');if(b)b.innerHTML=(MUS.on?'🎵 ':'🔇 ')+(lang==='ka'?(MUS.on?'მუსიკა ქალაქში: ჩართულია':'მუსიკა ქალაქში: გამორთულია'):(MUS.on?'Музика в містечку: увімкнено':'Музика в містечку: вимкнено'));}
+function musStop(){if(!MUS.src)return;try{const t=AC.currentTime,s=MUS.src;MUS.g.gain.cancelScheduledValues(t);MUS.g.gain.setTargetAtTime(0,t,.2);setTimeout(()=>{try{s.stop()}catch(e){}},900);}catch(e){}MUS.src=null;}
+function musSync(){if(!MUS)return;const want=MUS.on&&MUS.ok&&cur==='town'&&!document.hidden;if(!want){musStop();return;}if(MUS.src)return;
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  if(!MUS.buf){if(!MUS.load){MUS.load=1;fetch('a/menu.flac').then(r=>r.arrayBuffer()).then(a=>new Promise((y,n)=>AC.decodeAudioData(a,y,n))).then(b=>{MUS.buf=b;musSync();}).catch(()=>{MUS.load=0;});}return;}
+  const s=AC.createBufferSource(),g=MUS.g||(MUS.g=AC.createGain());if(!MUS.gc){g.connect(AC.destination);MUS.gc=1;}s.buffer=MUS.buf;s.loop=true;s.connect(g);const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(MUS.VOL,t,.5);s.start();MUS.src=s;}catch(e){}}
+musBtn();
+addEventListener('pointerdown',()=>{if(!MUS.ok){MUS.ok=true;musSync();}},true);
+document.addEventListener('visibilitychange',musSync);
+document.addEventListener('click',e=>{if(!e.target.closest('#musb'))return;S.tap();MUS.on=!MUS.on;store('mus',MUS.on?'1':'0');musBtn();musSync();});
 /* тихий звук їзди: машинка — м'який мотор, велосипед — легеньке цокання коліс */
 const RS={on:false,mode:'',o1:null,o2:null,g:null,tk:0,VOL:.02};
 function rideStop(){if(!RS.on)return;RS.on=false;try{const t=AC.currentTime;RS.g.gain.cancelScheduledValues(t);RS.g.gain.setTargetAtTime(0,t,.08);const a=RS.o1,b=RS.o2;setTimeout(()=>{try{a.stop();b.stop();}catch(e){}},500);}catch(e){}RS.o1=RS.o2=RS.g=null;}
@@ -1150,7 +1165,7 @@ function hstop(){clearInterval(ht);ht=null;hold.querySelector('i').style.width='
 hold.addEventListener('pointerdown',()=>{hs=Date.now();ht=setInterval(()=>{const p=(Date.now()-hs)/3000;hold.querySelector('i').style.width=Math.min(100,p*100)+'%';if(p>=1){hstop();$('#gate').classList.remove('on');$('#par').classList.add('on');}},50);});
 ['pointerup','pointerleave','pointercancel'].forEach(n=>hold.addEventListener(n,hstop));
 document.addEventListener('contextmenu',e=>e.preventDefault());
-window.__T={RS,P,Q,G,NP,get TK(){return TK},TALES,GX,get colFill(){return colFill},get zset(){return zset},E,shopDraw,LP,L,K,PK,get PIT(){return PIT},WALKS,get zfed(){return zfed},get blocks(){return blocks},curveAt,LANES,SP,C,get tscene(){return tscene},get own(){return own},get hasUmb(){return hasUmb},get placed(){return placed},EX,bird,NODES,ADJ,route,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
+window.__T={RS,MUS,P,Q,G,NP,get TK(){return TK},TALES,GX,get colFill(){return colFill},get zset(){return zset},E,shopDraw,LP,L,K,PK,get PIT(){return PIT},WALKS,get zfed(){return zfed},get blocks(){return blocks},curveAt,LANES,SP,C,get tscene(){return tscene},get own(){return own},get hasUmb(){return hasUmb},get placed(){return placed},EX,bird,NODES,ADJ,route,setWx,get wx(){return wx},get lang(){return lang},HOUSES,show,get cur(){return cur}};
 </script>
 </body>
 </html>
