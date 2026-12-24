@@ -968,12 +968,12 @@ const C={on:false,x:0,tx:0,n:0,need:8,objs:[],dist:0,slow:0,last:0,spawn:0,tspaw
 const HOR=300,CAMH=330,RW=520,LANES=[-.8,-.4,0,.4,.8],OBST=['🚧','🪨','🦆'],CCOL=['#3E8BFF','#F2C230','#46A758','#E85BB5','#F5803E','#7B5BD6','#fff'];
 function chud(){$('#chud').innerHTML=Array.from({length:C.need},(_,i)=>`<span class="${i<C.n?'on':''}">⭐</span>`).join('');}
 /* тиха музика головного меню (містечка): грає по колу лише в містечку, вимикається в будинку для батьків */
-var MUS={on:store('mus')!=='0',buf:null,src:null,g:null,load:0,VOL:.55,ok:false};
+var MUS={on:store('mus')!=='0',buf:null,src:null,g:null,load:0,VOL:.32,ok:false};
 function musBtn(){if(!MUS)return;const b=$('#musb');if(b)b.innerHTML=(MUS.on?'🎵 ':'🔇 ')+(lang==='ka'?(MUS.on?'მუსიკა ქალაქში: ჩართულია':'მუსიკა ქალაქში: გამორთულია'):(MUS.on?'Музика в містечку: увімкнено':'Музика в містечку: вимкнено'));}
 function musStop(){if(!MUS.src)return;try{const t=AC.currentTime,s=MUS.src;MUS.g.gain.cancelScheduledValues(t);MUS.g.gain.setTargetAtTime(0,t,.2);setTimeout(()=>{try{s.stop()}catch(e){}},900);}catch(e){}MUS.src=null;}
 function musSync(){if(!MUS)return;const want=MUS.on&&MUS.ok&&cur==='town'&&!document.hidden;if(!want){musStop();return;}if(MUS.src)return;
  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
-  if(!MUS.buf){if(!MUS.load){MUS.load=1;fetch('a/menu.flac').then(r=>r.arrayBuffer()).then(a=>new Promise((y,n)=>AC.decodeAudioData(a,y,n))).then(b=>{MUS.buf=b;musSync();}).catch(()=>{MUS.load=0;});}return;}
+  if(!MUS.buf){if(!MUS.load){MUS.load=1;fetch('a/menu.flac?v=2').then(r=>r.arrayBuffer()).then(a=>new Promise((y,n)=>AC.decodeAudioData(a,y,n))).then(b=>{MUS.buf=b;musSync();}).catch(()=>{MUS.load=0;});}return;}
   const s=AC.createBufferSource(),g=MUS.g||(MUS.g=AC.createGain());if(!MUS.gc){g.connect(AC.destination);MUS.gc=1;}s.buffer=MUS.buf;s.loop=true;s.connect(g);const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(MUS.VOL,t,.5);s.start();MUS.src=s;}catch(e){}}
 musBtn();
 addEventListener('pointerdown',()=>{if(!MUS.ok){MUS.ok=true;musSync();}},true);
